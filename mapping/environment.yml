@@ -1,0 +1,22 @@
+# Conda environment for the R science-mapping pipeline and the Quarto website.
+# Create and activate:  conda env create -f mapping/environment.yml && conda activate weeks-out-mapping
+# (mamba or micromamba accept the same file). Tested on Linux x86-64, December 2026.
+name: weeks-out-mapping
+channels:
+  - conda-forge
+dependencies:
+  - r-base=4.5
+  - r-bibliometrix=5.6.0
+  - r-igraph=2.3.4
+  - r-factominer=2.17
+  - r-ggplot2
+  - r-diagrammer=1.0.12
+  - r-diagrammersvg=0.1
+  - r-rsvg=2.6.1
+  - r-knitr
+  - r-rmarkdown
+  - r-readr
+  - quarto
+  - python=3.13
+  - numpy=2.3
+  - pandas=2.3

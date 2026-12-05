@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\begin{axis}[scale only axis,width=0.9\textwidth,height=4.2cm,ybar,bar width=3.2pt,xmin=1979,xmax=2025,ymin=-80,ymax=640,
+ xlabel={Publication year of the cited reference},ylabel={Cited references},x tick label style={/pgf/number format/1000 sep=},
+ xtick={1980,1985,...,2020},legend style={font=\scriptsize,draw=none,at={(0.02,0.97)},anchor=north west},legend cell align=left,
+ axis x line*=bottom,axis y line*=left]
+\addplot[fill=cbGrey!45,draw=none] coordinates {(1980,13) (1981,10) (1982,9) (1983,17) (1984,19) (1985,25) (1986,30) (1987,26) (1988,20) (1989,26) (1990,36) (1991,23) (1992,35) (1993,42) (1994,37) (1995,32) (1996,55) (1997,42) (1998,59) (1999,74) (2000,75) (2001,103) (2002,86) (2003,96) (2004,96) (2005,101) (2006,117) (2007,125) (2008,144) (2009,160) (2010,203) (2011,188) (2012,215) (2013,227) (2014,328) (2015,437) (2016,460) (2017,545) (2018,595) (2019,480) (2020,460) (2021,399) (2022,372) (2023,232) (2024,126)};
+\addlegendentry{References per year}
+\addplot[sharp plot,cbVerm,thick,mark=*,mark size=0.9pt,restrict y to domain=-80:640] coordinates {(1980,1) (1981,-2) (1982,-3) (1983,5) (1984,6) (1985,8) (1986,11) (1987,1) (1988,-5) (1989,0) (1990,10) (1991,-3) (1992,9) (1993,7) (1994,1) (1995,-3) (1996,18) (1997,0) (1998,17) (1999,19) (2000,16) (2001,29) (2002,11) (2003,10) (2004,0) (2005,5) (2006,21) (2007,24) (2008,27) (2009,35) (2010,59) (2011,28) (2012,27) (2013,24) (2014,113) (2015,210) (2016,132) (2017,108) (2018,135) (2019,0) (2020,-20) (2021,-81) (2022,-88) (2023,-167) (2024,-246)};
+\addlegendentry{Deviation from 5-year median}
+\draw[cbGrey,thin] (axis cs:1979,0) -- (axis cs:2025,0);
+\node[font=\tiny,anchor=south,align=center] at (axis cs:1986,40) {1986\\Bland \& Altman};
+\node[font=\tiny,anchor=south,align=center] at (axis cs:1996,70) {1996};
+\node[font=\tiny,anchor=south,align=center] at (axis cs:2001,120) {2001\\Breiman};
+\node[font=\tiny,anchor=south,align=center] at (axis cs:2010,215) {2010\\Maestu};
+\node[font=\tiny,anchor=east,align=right] at (axis cs:2014.2,540) {2017--2018\\Mitchell, Fagerberg,\\Chappell, Pardue};
+\end{axis}
+\end{tikzpicture}

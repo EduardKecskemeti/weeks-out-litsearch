@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[scale only axis,width=0.68\columnwidth,height=4.2cm,xbar stacked,bar width=6pt,xmin=0,xmax=52,ytick={1,...,10},yticklabels={{Spain},{Japan},{France},{Australia},{Italy},{Brazil},{United Kingdom},{Korea},{China},{USA}},
+ yticklabel style={font=\scriptsize},xlabel={Papers (country of the corresponding author)},legend style={font=\scriptsize,draw=none,at={(0.97,0.05)},anchor=south east},legend cell align=left,
+ axis x line*=bottom,axis y line*=left,enlarge y limits=0.07]
+\addplot[fill=cbBlue!70,draw=none] coordinates {(1,1) (4,2) (3,3) (4,4) (2,5) (6,6) (6,7) (12,8) (13,9) (40,10)};
+\addlegendentry{Single-country (SCP)}
+\addplot[fill=cbOrange!80,draw=none] coordinates {(3,1) (0,2) (2,3) (1,4) (4,5) (3,6) (4,7) (0,8) (3,9) (8,10)};
+\addlegendentry{Multiple-country (MCP)}
+\end{axis}
+\end{tikzpicture}

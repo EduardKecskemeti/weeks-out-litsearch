@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[scale only axis,width=0.72\columnwidth,height=3.4cm,ybar,bar width=7pt,ymin=0,ymax=35,xtick={2016,...,2025},xticklabel style={rotate=45,anchor=east,font=\scriptsize},
+ x tick label style={/pgf/number format/1000 sep=},ylabel={Papers},axis y line*=left,axis x line*=bottom,xmin=2015.4,xmax=2025.6,
+ nodes near coords,nodes near coords style={font=\tiny},every axis plot/.append style={fill=cbBlue!70,draw=cbBlue}]
+\addplot coordinates {(2016,8) (2017,11) (2018,9) (2019,12) (2020,18) (2021,18) (2022,22) (2023,28) (2024,26) (2025,30)};
+\end{axis}
+\begin{axis}[scale only axis,width=0.72\columnwidth,height=3.4cm,ymin=0,ymax=130,axis y line*=right,axis x line=none,ylabel={Mean citations per paper},ylabel style={text=cbVerm},
+ xmin=2015.4,xmax=2025.6,yticklabel style={text=cbVerm}]
+\addplot[cbVerm,thick,mark=*,mark size=1.6pt] coordinates {(2016,121.0) (2017,48.9) (2018,68.4) (2019,55.8) (2020,54.1) (2021,12.4) (2022,25.7) (2023,13.3) (2024,4.4) (2025,4.0)};
+\end{axis}
+\end{tikzpicture}

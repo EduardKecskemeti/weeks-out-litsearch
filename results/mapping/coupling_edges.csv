@@ -1,0 +1,130 @@
+"from","to","num"
+"mohammedkhan h, 2025, j imaging. 2025","lu y, 2021, ieee trans multimedia. 2021",1
+"mohammedkhan h, 2025, j imaging. 2025","mocini e, 2023, nutrients. 2023",1
+"graybeal aj, 2025, front physiol. 2025","barakat c, 2022, sports. 2022",1
+"graybeal aj, 2025, front physiol. 2025","nescolarde l, 2023, nutrients. 2023",1
+"yu w-h, 2025, int conf learn represent, iclr. 2025","lee s-h, 2021, iclr - int conf learn represent. 2021",1
+"yu w-h, 2025, int conf learn represent, iclr. 2025","lee s-h, 2022, adv neural inf proces syst. 2022",1
+"yu w-h, 2025, int conf learn represent, iclr. 2025","wang r, 2023, adv neural inf proces syst. 2023",1
+"kairaitis r, 2025, nutrients. 2025","halliday tm, 2016, nutrients. 2016",1
+"kairaitis r, 2025, nutrients. 2025","chappell aj, 2018, j int soc sports nutr. 2018",1
+"kairaitis r, 2025, nutrients. 2025","tinsley gm, 2019, j strength cond res. 2019",1
+"kairaitis r, 2025, nutrients. 2025","chappell aj, 2019, j int soc sports nutr. 2019",1
+"kairaitis r, 2025, nutrients. 2025","ruiz-castellano c, 2021, nutrients. 2021",1
+"kairaitis r, 2025, nutrients. 2025","barakat c, 2022, sports. 2022",1
+"kairaitis r, 2025, nutrients. 2025","schoenfeld bj, 2023, j funct morphol kinesiol. 2023",1
+"kairaitis r, 2025, nutrients. 2025","almeida fnd, 2024, sports. 2024",1
+"kairaitis r, 2025, nutrients. 2025","ritson aj, 2024, front nutr. 2024",1
+"kairaitis r, 2025, nutrients. 2025","michailidis k, 2025, appl sci. 2025",1
+"halliday tm, 2016, nutrients. 2016","chappell aj, 2018, j int soc sports nutr. 2018",1
+"halliday tm, 2016, nutrients. 2016","chappell aj, 2019, j int soc sports nutr. 2019",1
+"halliday tm, 2016, nutrients. 2016","chappell aj, 2021, j hum kinet. 2021",1
+"halliday tm, 2016, nutrients. 2016","ruiz-castellano c, 2021, nutrients. 2021",1
+"halliday tm, 2016, nutrients. 2016","barakat c, 2022, sports. 2022",1
+"halliday tm, 2016, nutrients. 2016","schoenfeld bj, 2023, j funct morphol kinesiol. 2023",1
+"halliday tm, 2016, nutrients. 2016","almeida fnd, 2024, sports. 2024",1
+"feng s, 2017, ieee trans multimedia. 2017","chen s, 2018, ieee trans multimedia. 2018",1
+"dibra e, 2016, proc - int conf 3d vis, 3dv. 2016","dibra e, 2017, proc - ieee conf comput vis pattern recognit, cvpr. 2017",1
+"dibra e, 2016, proc - int conf 3d vis, 3dv. 2016","diaz r, 2019, proc ieee comput soc conf comput vision pattern recognit. 2019",1
+"chen s, 2018, ieee trans multimedia. 2018","diaz r, 2019, proc ieee comput soc conf comput vision pattern recognit. 2019",1
+"chen s, 2018, ieee trans multimedia. 2018","zhu h, 2022, ieee trans neural networks learn sys. 2022",1
+"chen s, 2018, ieee trans multimedia. 2018","pantanowitz a, 2021, inform med unlocked. 2021",1
+"chen s, 2018, ieee trans multimedia. 2018","jin z, 2023, ieee trans multimedia. 2023",1
+"chen s, 2018, ieee trans multimedia. 2018","toofanee msa, 2023, ieee access. 2023",1
+"chen s, 2018, ieee trans multimedia. 2018","lee s-h, 2023, apsipa trans signal inf process. 2023",1
+"chappell aj, 2018, j int soc sports nutr. 2018","tinsley gm, 2019, j strength cond res. 2019",1
+"chappell aj, 2018, j int soc sports nutr. 2018","chappell aj, 2019, j int soc sports nutr. 2019",1
+"chappell aj, 2018, j int soc sports nutr. 2018","roberts bm, 2020, j hum kinet. 2020",1
+"chappell aj, 2018, j int soc sports nutr. 2018","schoenfeld bj, 2020, j strength cond res. 2020",1
+"chappell aj, 2018, j int soc sports nutr. 2018","newmire de, 2021, j int soc sports nutr. 2021",1
+"chappell aj, 2018, j int soc sports nutr. 2018","escalante g, 2021, bmc sports sci med rehabil. 2021",1
+"chappell aj, 2018, j int soc sports nutr. 2018","makiel k, 2020, anthropol rev. 2020",1
+"chappell aj, 2018, j int soc sports nutr. 2018","chappell aj, 2021, j hum kinet. 2021",1
+"chappell aj, 2018, j int soc sports nutr. 2018","ruiz-castellano c, 2021, nutrients. 2021",1
+"chappell aj, 2018, j int soc sports nutr. 2018","barakat c, 2022, sports. 2022",1
+"chappell aj, 2018, j int soc sports nutr. 2018","schoenfeld bj, 2023, j funct morphol kinesiol. 2023",1
+"chappell aj, 2018, j int soc sports nutr. 2018","ritson aj, 2024, front nutr. 2024",1
+"chappell aj, 2018, j int soc sports nutr. 2018","michailidis k, 2025, appl sci. 2025",1
+"varol g, 2018, lect notes comput sci. 2018","zou s, 2020, lect notes comput sci. 2020",1
+"tinsley gm, 2019, j strength cond res. 2019","chappell aj, 2019, j int soc sports nutr. 2019",1
+"tinsley gm, 2019, j strength cond res. 2019","roberts bm, 2020, j hum kinet. 2020",1
+"tinsley gm, 2019, j strength cond res. 2019","schoenfeld bj, 2020, j strength cond res. 2020",1
+"tinsley gm, 2019, j strength cond res. 2019","newmire de, 2021, j int soc sports nutr. 2021",1
+"tinsley gm, 2019, j strength cond res. 2019","escalante g, 2021, bmc sports sci med rehabil. 2021",1
+"tinsley gm, 2019, j strength cond res. 2019","makiel k, 2020, anthropol rev. 2020",1
+"tinsley gm, 2019, j strength cond res. 2019","chappell aj, 2021, j hum kinet. 2021",1
+"tinsley gm, 2019, j strength cond res. 2019","ruiz-castellano c, 2021, nutrients. 2021",1
+"tinsley gm, 2019, j strength cond res. 2019","schoenfeld bj, 2023, j funct morphol kinesiol. 2023",1
+"tinsley gm, 2019, j strength cond res. 2019","ritson aj, 2024, front nutr. 2024",1
+"jiang m, 2019, ieee trans inf forensics secur. 2019","jin z, 2023, ieee trans multimedia. 2023",1
+"chappell aj, 2019, j int soc sports nutr. 2019","roberts bm, 2020, j hum kinet. 2020",1
+"chappell aj, 2019, j int soc sports nutr. 2019","schoenfeld bj, 2020, j strength cond res. 2020",1
+"chappell aj, 2019, j int soc sports nutr. 2019","newmire de, 2021, j int soc sports nutr. 2021",1
+"chappell aj, 2019, j int soc sports nutr. 2019","escalante g, 2021, bmc sports sci med rehabil. 2021",1
+"chappell aj, 2019, j int soc sports nutr. 2019","chappell aj, 2021, j hum kinet. 2021",1
+"chappell aj, 2019, j int soc sports nutr. 2019","ruiz-castellano c, 2021, nutrients. 2021",1
+"chappell aj, 2019, j int soc sports nutr. 2019","barakat c, 2022, sports. 2022",1
+"chappell aj, 2019, j int soc sports nutr. 2019","schoenfeld bj, 2023, j funct morphol kinesiol. 2023",1
+"chappell aj, 2019, j int soc sports nutr. 2019","escalante g, 2023, j strength cond res. 2023",1
+"chappell aj, 2019, j int soc sports nutr. 2019","almeida fnd, 2024, sports. 2024",1
+"chappell aj, 2019, j int soc sports nutr. 2019","ritson aj, 2024, front nutr. 2024",1
+"chappell aj, 2019, j int soc sports nutr. 2019","michailidis k, 2025, appl sci. 2025",1
+"alwan n, 2019, int j sport nutr exer metabol. 2019","newmire de, 2021, j int soc sports nutr. 2021",1
+"diaz r, 2019, proc ieee comput soc conf comput vision pattern recognit. 2019","zhu h, 2022, ieee trans neural networks learn sys. 2022",1
+"diaz r, 2019, proc ieee comput soc conf comput vision pattern recognit. 2019","pantanowitz a, 2021, inform med unlocked. 2021",1
+"diaz r, 2019, proc ieee comput soc conf comput vision pattern recognit. 2019","jin z, 2023, ieee trans multimedia. 2023",1
+"roberts bm, 2020, j hum kinet. 2020","schoenfeld bj, 2020, j strength cond res. 2020",1
+"roberts bm, 2020, j hum kinet. 2020","escalante g, 2021, bmc sports sci med rehabil. 2021",1
+"roberts bm, 2020, j hum kinet. 2020","makiel k, 2020, anthropol rev. 2020",1
+"roberts bm, 2020, j hum kinet. 2020","chappell aj, 2021, j hum kinet. 2021",1
+"roberts bm, 2020, j hum kinet. 2020","ruiz-castellano c, 2021, nutrients. 2021",1
+"roberts bm, 2020, j hum kinet. 2020","escalante g, 2023, j strength cond res. 2023",1
+"roberts bm, 2020, j hum kinet. 2020","ritson aj, 2024, front nutr. 2024",1
+"roberts bm, 2020, j hum kinet. 2020","michailidis k, 2025, appl sci. 2025",1
+"schoenfeld bj, 2020, j strength cond res. 2020","escalante g, 2021, bmc sports sci med rehabil. 2021",1
+"schoenfeld bj, 2020, j strength cond res. 2020","makiel k, 2020, anthropol rev. 2020",1
+"schoenfeld bj, 2020, j strength cond res. 2020","chappell aj, 2021, j hum kinet. 2021",1
+"schoenfeld bj, 2020, j strength cond res. 2020","escalante g, 2023, j strength cond res. 2023",1
+"schoenfeld bj, 2020, j strength cond res. 2020","ritson aj, 2024, front nutr. 2024",1
+"zou s, 2020, lect notes comput sci. 2020","lu y, 2021, ieee trans multimedia. 2021",1
+"zhu h, 2022, ieee trans neural networks learn sys. 2022","pantanowitz a, 2021, inform med unlocked. 2021",1
+"zhu h, 2022, ieee trans neural networks learn sys. 2022","jin z, 2023, ieee trans multimedia. 2023",1
+"zhu h, 2022, ieee trans neural networks learn sys. 2022","toofanee msa, 2023, ieee access. 2023",1
+"newmire de, 2021, j int soc sports nutr. 2021","thomas dm, 2025, curr obesity rep. 2025",1
+"escalante g, 2021, bmc sports sci med rehabil. 2021","makiel k, 2020, anthropol rev. 2020",1
+"escalante g, 2021, bmc sports sci med rehabil. 2021","barakat c, 2022, sports. 2022",1
+"escalante g, 2021, bmc sports sci med rehabil. 2021","escalante g, 2023, j strength cond res. 2023",1
+"escalante g, 2021, bmc sports sci med rehabil. 2021","ritson aj, 2024, front nutr. 2024",1
+"makiel k, 2020, anthropol rev. 2020","escalante g, 2023, j strength cond res. 2023",1
+"makiel k, 2020, anthropol rev. 2020","ritson aj, 2024, front nutr. 2024",1
+"chappell aj, 2021, j hum kinet. 2021","ruiz-castellano c, 2021, nutrients. 2021",1
+"chappell aj, 2021, j hum kinet. 2021","barakat c, 2022, sports. 2022",1
+"chappell aj, 2021, j hum kinet. 2021","schoenfeld bj, 2023, j funct morphol kinesiol. 2023",1
+"chappell aj, 2021, j hum kinet. 2021","escalante g, 2023, j strength cond res. 2023",1
+"chappell aj, 2021, j hum kinet. 2021","almeida fnd, 2024, sports. 2024",1
+"chappell aj, 2021, j hum kinet. 2021","ritson aj, 2024, front nutr. 2024",1
+"ruiz-castellano c, 2021, nutrients. 2021","barakat c, 2022, sports. 2022",1
+"ruiz-castellano c, 2021, nutrients. 2021","schoenfeld bj, 2023, j funct morphol kinesiol. 2023",1
+"ruiz-castellano c, 2021, nutrients. 2021","almeida fnd, 2024, sports. 2024",1
+"ruiz-castellano c, 2021, nutrients. 2021","ritson aj, 2024, front nutr. 2024",1
+"ruiz-castellano c, 2021, nutrients. 2021","michailidis k, 2025, appl sci. 2025",1
+"pantanowitz a, 2021, inform med unlocked. 2021","jin z, 2023, ieee trans multimedia. 2023",1
+"lee s-h, 2021, iclr - int conf learn represent. 2021","lee s-h, 2022, adv neural inf proces syst. 2022",1
+"lee s-h, 2021, iclr - int conf learn represent. 2021","wang r, 2023, adv neural inf proces syst. 2023",1
+"majmudar md, 2022, npj digit med. 2022","klarqvist mdr, 2022, npj digit med. 2022",1
+"barakat c, 2022, sports. 2022","schoenfeld bj, 2023, j funct morphol kinesiol. 2023",1
+"barakat c, 2022, sports. 2022","almeida fnd, 2024, sports. 2024",1
+"barakat c, 2022, sports. 2022","ritson aj, 2024, front nutr. 2024",1
+"graybeal aj, 2022, clin nutr. 2022","thomas dm, 2025, curr obesity rep. 2025",1
+"shin n-h, 2022, proc ieee comput soc conf comput vision pattern recognit. 2022","li w, 2022, adv neural inf proces syst. 2022",1
+"shin n-h, 2022, proc ieee comput soc conf comput vision pattern recognit. 2022","lee s-h, 2023, apsipa trans signal inf process. 2023",1
+"mocini e, 2023, nutrients. 2023","porterfield f, 2024, life. 2024",1
+"li w, 2022, adv neural inf proces syst. 2022","lee s-h, 2023, apsipa trans signal inf process. 2023",1
+"lee s-h, 2022, adv neural inf proces syst. 2022","wang r, 2023, adv neural inf proces syst. 2023",1
+"schoenfeld bj, 2023, j funct morphol kinesiol. 2023","almeida fnd, 2024, sports. 2024",1
+"schoenfeld bj, 2023, j funct morphol kinesiol. 2023","ritson aj, 2024, front nutr. 2024",1
+"schoenfeld bj, 2023, j funct morphol kinesiol. 2023","michailidis k, 2025, appl sci. 2025",1
+"escalante g, 2023, j strength cond res. 2023","florez cm, 2024, br j nutr. 2024",1
+"escalante g, 2023, j strength cond res. 2023","ritson aj, 2024, front nutr. 2024",1
+"almeida fnd, 2024, sports. 2024","ritson aj, 2024, front nutr. 2024",1
+"almeida fnd, 2024, sports. 2024","michailidis k, 2025, appl sci. 2025",1

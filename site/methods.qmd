@@ -1,0 +1,70 @@
+---
+title: "Methods"
+---
+
+```{r}
+source("_common.R")
+```
+
+## Tools
+
+The analyses were explored in **Biblioshiny 5.0** (the web interface of bibliometrix) and
+then scripted with the **bibliometrix R package 5.6.0** (Aria & Cuccurullo, 2017), which
+runs the same functions. Only the scripts are needed to reproduce the results; Biblioshiny
+was used to compare the options of each analysis.
+
+```{mermaid}
+flowchart LR
+  A[Scopus: 5 queries<br>819 records] --> B[Two-stage screening<br>182 core papers]
+  B --> C[OpenRefine clean-up<br>replayed by prepare_input.py]
+  C --> D[R pipeline<br>mapping/R]
+  D --> E[Aggregate tables<br>results/mapping]
+  E --> F[TikZ / pgfplots figures<br>make_figures.py]
+  F --> G[Paper and this site]
+```
+
+## Thesaurus
+
+Co-word analyses count each spelling as a different term, so author keywords were merged
+with a thesaurus on top of the OpenRefine cleaning (first term = label kept). Two generic
+terms are removed: *learning*, *technology*.
+
+```{r}
+th <- readLines("../mapping/thesaurus_DE.txt")
+kt(data.frame(Label = sub(";.*", "", th), `Merged variants` = sub("^[^;]*;", "", th) |> gsub(pattern = ";", replacement = ", "), check.names = FALSE))
+```
+
+Without it, Biblioshiny's thematic map splits the bodybuilding theme into a *nutrition,
+dieting, bodybuilders* cluster and a *bodybuilding, resistance training* cluster.
+
+## Analyses kept and their settings
+
+| Analysis | Biblioshiny menu | Settings | Purpose |
+|---|---|---|---|
+| Annual production, citations per year | Overview | — | growth and maturity |
+| Bradford's law | Sources | — | core sources |
+| Lotka's law | Authors | — | concentration of authorship |
+| Local citations | Documents, Authors | citations from the 182 papers only | what the field builds on |
+| Reference publication year spectroscopy | Documents | cited years 1950–2025 | historical roots |
+| Trend topics | Words | author keywords, min. frequency 4 | when topics were active |
+| Thematic map | SYNTHESIS / Conceptual | author keywords, 250 words, min. frequency 3, walktrap | themes by centrality and density |
+| Thematic evolution | SYNTHESIS / Conceptual | cuts after 2020 and 2022, walktrap | flows between themes |
+| Factorial analysis | SYNTHESIS / Conceptual | MCA, terms in ≥ 4 papers | latent dimensions |
+| Co-citation network | SYNTHESIS / Intellectual | references, 30 nodes, association, Louvain | intellectual base |
+| Historiograph | SYNTHESIS / Intellectual | 25 most locally cited papers | citation lineages |
+| Collaboration network | SYNTHESIS / Social | authors (40 nodes), countries | research groups |
+| Bibliographic coupling | SYNTHESIS / Coupling | documents, 60 nodes, Salton, Louvain | research fronts |
+
+**Why these settings.** Author keywords rather than Keywords Plus: in Scopus the latter are
+dominated by MeSH check tags (*human*, *male*, *female*, *adult* occur in 56–75 papers).
+Walktrap (Biblioshiny's default for the thematic map) and Louvain gave the same partition
+at the level of the three communities. Association strength normalises co-occurrence
+networks; Salton's cosine corrects coupling for the length of the reference lists (median
+61 references for reviews, 37 for articles, 23 for conference papers). Each analysis was
+run with the alternatives in its options panel; the setting kept is the one whose clusters
+can be explained by the papers behind them.
+
+**Left out:** the three-field plot (repeats the rankings of the performance analysis), the
+co-occurrence network (same clusters as the thematic map, which also positions them), the
+countries' world map (same links as the country table) and the coupling map by authors and
+sources (too few items per unit at 182 papers).

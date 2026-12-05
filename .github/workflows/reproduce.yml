@@ -21,3 +21,19 @@ jobs:
         run: python scripts/verify.py --rebuild
       - name: Fail if any committed result changed
         run: git diff --exit-code -- results/
+
+  figures:
+    # The science-mapping tables need the licensed Scopus records, so CI cannot rerun the
+    # R pipeline. It checks that the committed figure code follows from the committed tables.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Rebuild figure code from results/mapping
+        run: |
+          pip install -r mapping/requirements.txt
+          python mapping/python/make_figures.py
+      - name: Fail if any committed figure changed
+        run: git diff --exit-code -- mapping/figures/

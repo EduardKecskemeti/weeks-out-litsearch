@@ -1,0 +1,14 @@
+bodybuilding;bodybuilders
+physique;physique athletes
+contest preparation;competition preparation;pre-contest
+diet;dieting
+anthropometry;anthropometric;anthropometric measurements;anthropometric features
+body composition;body composition assessment
+body fat;body fat percentage
+fat-free mass;lean body mass;lean mass
+smartphone;smartphone application
+learning to rank;pair-wise ranking;pairwise comparison;ranking loss
+3d reconstruction;human body reconstruction
+peak week;peaking
+multimodal learning;multimodal
+silhouette;shape from silhouette

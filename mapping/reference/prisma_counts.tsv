@@ -1,0 +1,23 @@
+stage	box	n	detail
+identification	b1v4 Body composition and shape from images	460	Scopus TITLE-ABS, 9 Nov 2026
+identification	b2 Physique-sport contest preparation	176	Scopus TITLE-ABS, 7 Nov 2026
+identification	b3v5 Order, rank or progression from images	115	Scopus TITLE-ABS, 9 Nov 2026
+identification	b4 Artificial intelligence and bodybuilding	10	Scopus TITLE-ABS, 7 Nov 2026
+identification	b5 Validation of photo and smartphone body composition	58	Scopus TITLE-ABS, 9 Nov 2026
+identification	records identified	819	sum of the five blocks
+removed	duplicates between blocks	0	the five blocks do not overlap (one row per EID)
+screening	records screened (stage 1: title and abstract)	819
+excluded_stage1	E1 non-human subject	13
+excluded_stage1	E2 other imaging modality	21
+excluded_stage1	E3 pose, motion, gait or identification only	68
+excluded_stage1	E4 apparel, try-on, rendering or avatars	31
+excluded_stage1	E5 diet apps or interventions without image measurement	36
+excluded_stage1	E6 other topic or body part	217
+excluded_stage1	E7 drugs, toxicology, clinical case reports	30
+excluded_stage1	E8 other sport or non-physique population	13
+excluded_stage1	E9 clinical imaging without ranking method	29
+excluded_stage1	E10 not a research contribution	1
+excluded_stage1	E11 depth camera, 3D scanner or point cloud input	39
+eligibility	records assessed for core relevance (stage 2, two reviewers in ASReview)	321
+excluded_stage2	E12 not core-relevant to the project	139
+included	studies included in the bibliometric analysis	182

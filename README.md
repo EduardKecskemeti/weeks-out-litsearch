@@ -1,5 +1,11 @@
 # How many weeks out do you look? Literature search
 
+> **Science mapping (assignment 4):** scripts, environments and step-by-step docs in
+> [`mapping/`](mapping/README.md); findings on the website
+> **<https://eduardkecskemeti.github.io/weeks-out-litsearch/>**; paper in
+> [`paper/science-mapping/`](paper/science-mapping/). The rest of this README describes
+> the search of assignment 2.
+
 [![reproduce](../../actions/workflows/reproduce.yml/badge.svg)](../../actions/workflows/reproduce.yml)
 
 The bibliographic search behind a paper on estimating **"apparent weeks out"**

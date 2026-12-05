@@ -1,0 +1,35 @@
+\begin{tikzpicture}
+\begin{axis}[scale only axis,width=0.86\columnwidth,height=6.8cm,xmin=0.5,xmax=13,ymin=0,ymax=13.2,xlabel={Relevance degree (centrality rank)},ylabel={Development degree (density rank)},
+ xtick=\empty,ytick=\empty,clip=false]
+\draw[dashed,cbGrey] (axis cs:6.50,0) -- (axis cs:6.50,13.2);
+\draw[dashed,cbGrey] (axis cs:0.5,6.50) -- (axis cs:13,6.50);
+\node[font=\scriptsize\itshape,text=cbGrey,anchor=north west] at (axis cs:0.6,13.1) {Niche themes};
+\node[font=\scriptsize\itshape,text=cbGrey,anchor=north east] at (axis cs:12.9,13.1) {Motor themes};
+\node[font=\scriptsize\itshape,text=cbGrey,anchor=south west] at (axis cs:0.6,0.1) {Emerging or declining};
+\node[font=\scriptsize\itshape,text=cbGrey,anchor=south east] at (axis cs:12.9,0.1) {Basic themes};
+\node[circle,fill=cbBlue!35,draw=cbBlue,minimum size=12.5pt,inner sep=0pt] at (axis cs:2,7) {};
+\node[circle,fill=cbGreen!35,draw=cbGreen,minimum size=12.5pt,inner sep=0pt] at (axis cs:9,10) {};
+\node[circle,fill=cbOrange!35,draw=cbOrange,minimum size=30.0pt,inner sep=0pt] at (axis cs:11,3) {};
+\node[circle,fill=cbBlue!35,draw=cbBlue,minimum size=21.9pt,inner sep=0pt] at (axis cs:10,4) {};
+\node[circle,fill=cbBlue!35,draw=cbBlue,minimum size=12.2pt,inner sep=0pt] at (axis cs:7,9) {};
+\node[circle,fill=cbOrange!35,draw=cbOrange,minimum size=14.1pt,inner sep=0pt] at (axis cs:8,5) {};
+\node[circle,fill=cbGreen!35,draw=cbGreen,minimum size=14.6pt,inner sep=0pt] at (axis cs:5,6) {};
+\node[circle,fill=cbGreen!35,draw=cbGreen,minimum size=21.6pt,inner sep=0pt] at (axis cs:12,11) {};
+\node[circle,fill=cbBlue!35,draw=cbBlue,minimum size=9.8pt,inner sep=0pt] at (axis cs:4,1.5) {};
+\node[circle,fill=cbBlue!35,draw=cbBlue,minimum size=13.8pt,inner sep=0pt] at (axis cs:6,12) {};
+\node[circle,fill=cbOrange!35,draw=cbOrange,minimum size=8.9pt,inner sep=0pt] at (axis cs:2,8) {};
+\node[circle,fill=cbBlue!35,draw=cbBlue,minimum size=7.8pt,inner sep=0pt] at (axis cs:2,1.5) {};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:2,6.7) {siamese network\\multimodal learning};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:9,10) {peak week\\protein, bikini};
+\node[font=\tiny,align=center,anchor=north,inner sep=1pt] at (axis cs:11,2.05) {body composition\\anthropometry\\computer vision};
+\node[font=\tiny,align=right,anchor=east,inner sep=1pt] at (axis cs:9.3,3.7) {deep learning\\CNN\\machine learning};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:7,9) {silhouette\\human shape est.};
+\node[font=\tiny,align=center,anchor=south,inner sep=1pt] at (axis cs:8,5.45) {fat-free mass\\fat mass, BIA};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:5,6) {resistance training\\fat loss};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:12,11) {bodybuilding\\contest prep.\\diet, physique};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:4,1.5) {3D reconstruction};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:6,12) {learning to rank\\computer-aided diag.};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:2,8.35) {2D image};
+\node[font=\tiny,align=center,anchor=center,inner sep=1pt] at (axis cs:2,1.5) {3D from\\single images};
+\end{axis}
+\end{tikzpicture}

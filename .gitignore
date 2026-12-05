@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 live/
 licensed/
+.venv/
+site/.quarto/
+site/_site/
+site/assets/
+mapping/figures/*-sa.aux
+mapping/figures/*-sa.log

@@ -1,0 +1,74 @@
+---
+title: "Data, queries and PRISMA flow"
+---
+
+```{r}
+source("_common.R")
+```
+
+## Database and queries
+
+All records come from **Scopus** (title and abstract search, `TITLE-ABS`), searched on
+7 and 9 November 2026 through the university library proxy. Each block is one research
+question of the project. Filters on every block: publication years 2016–2025, English,
+document types article, review, conference paper and book chapter.
+
+```{r}
+q <- rtsv("../mapping/reference/scopus_queries.tsv")
+q$scopus_query <- paste0("<code style='font-size:0.75rem'>", htmltools::htmlEscape(q$scopus_query), "</code>")
+kt(q, escape = FALSE, col.names = c("Block", "Question", "Scopus query", "Records", "Date"),
+   caption = "Final Scopus queries and the number of records each returned")
+```
+
+The query strings, the earlier versions and the tests that led to the refinements are
+in [`search/queries.json`](https://github.com/EduardKecskemeti/weeks-out-litsearch/blob/main/search/queries.json)
+and [`bibliometric/vocabulary_tests.tsv`](https://github.com/EduardKecskemeti/weeks-out-litsearch/blob/main/bibliometric/vocabulary_tests.tsv).
+Recall against a gold standard of 48 known relevant papers indexed by Scopus: 44/48 = 0.92.
+
+## Licensing
+
+Scopus exports (abstracts, keywords, references) are licensed by Elsevier and are not
+published here. The repository holds the **identifiers** of all 819 retrieved records with
+the screening decision of each, the list of the [182 included EIDs](assets/eids_final_182.txt),
+and only aggregate results. With Scopus access the 182 records can be exported again with
+one `EID(...)` query ([step 1](https://github.com/EduardKecskemeti/weeks-out-litsearch/blob/main/mapping/docs/01_data.md)).
+
+## Reference values
+
+A new export must reproduce these values (checked by `mapping/R/00_check_input.R`):
+
+```{r}
+ck <- rt("input_check")
+ref <- rtsv("../mapping/reference/reference_values.tsv")
+ck$note <- ref$note[match(ck$value, ref$value)]; ck$note[is.na(ck$note)] <- ""
+kt(ck[, c("value", "expected", "got", "note")], col.names = c("Value", "Expected", "Reference run", "Note"),
+   caption = "Reference values of the input file (reference run: export of 7 Nov 2026)")
+```
+
+## PRISMA 2020 flow
+
+```{r}
+p <- rtsv("../mapping/reference/prisma_counts.tsv")
+```
+
+![PRISMA 2020 flow diagram of the record selection](assets/prisma_flow.svg){width=95%}
+
+```{r}
+kt(p[, c("stage", "box", "n")], col.names = c("Stage", "Box", "Records"),
+   caption = "Counts behind the flow diagram (mapping/reference/prisma_counts.tsv)")
+```
+
+Stage 1 applied rules E1–E11 to titles and abstracts. Stage 2 kept the papers that are
+core-relevant to the project; it was done by two reviewers in ASReview (Cohen's κ = 0.27,
+the disagreements are analysed in
+[`results/screening_validation.md`](https://github.com/EduardKecskemeti/weeks-out-litsearch/blob/main/results/screening_validation.md)).
+
+## PRISMA 2020 checklist
+
+Items of the PRISMA 2020 checklist that apply to a bibliometric review, and where each is
+reported. Items on risk of bias and certainty of evidence (11, 12, 14, 15, 18, 19, 21, 22)
+do not apply to a bibliometric mapping.
+
+```{r}
+kt(rtsv("../mapping/reference/prisma_checklist.tsv"), col.names = c("Item", "Section", "Topic", "Where reported"))
+```

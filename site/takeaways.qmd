@@ -1,0 +1,52 @@
+---
+title: "Takeaways for the project"
+---
+
+The maps were made to guide the next phase of the project. What they change in the plan:
+
+1. **The contribution is the combination, not a new component.** Body composition from
+   photographs is a basic theme with a recent validation literature, contest preparation is
+   the most developed theme, and ranking from image pairs is an established (niche) method.
+   No paper joins them, so the project is framed as a bridge, and its related work must
+   introduce each side to the readers of the other.
+2. **Evaluate like the body-composition literature does.** The most cited validation studies
+   judge image-based estimates against criterion methods (DXA, the four-compartment model)
+   with agreement statistics; Bland & Altman (1986) is one of the roots found by the
+   spectroscopy. A ranking model's order can be checked against criterion measurements taken
+   across a preparation and reported in the same terms.
+3. **Physique athletes are the untested population.** The smartphone studies use general or
+   clinical adults; only one study measured bodybuilders. *Peak week* is a motor theme: water
+   and carbohydrate manipulation changes how an athlete looks without changing fat mass, so
+   the data collection should record where each photograph falls relative to it.
+4. **The closest methods come from disease severity and age estimation.** Siamese networks
+   comparing two images of the same patient over time, and order learning, match the
+   project's setting (same subject, two images, no absolute label).
+5. **Domain knowledge for the labels.** The physique-sport core (Helms et al. 2014, Mitchell
+   et al. 2017 and 2018, Fagerberg 2018, Chappell et al. 2018 and the case studies) supports
+   the assumption behind pairwise labels and names its exceptions (peak week, recovery).
+6. **Where the work would be read.** Body-composition imaging appears in npj Digital
+   Medicine, clinical nutrition journals and Nutrients, and the most connected groups already
+   measure athletes with smartphone imaging: these venues fit better than a computer-vision
+   conference.
+7. **Lessons for the bibliometric method.** Keywords Plus are unusable for topic maps here,
+   a thesaurus changes the themes found, and cited-reference strings need cleaning before
+   co-citation counts can be trusted.
+
+## Reading list for the full-text phase
+
+| Group | Documents | Evidence |
+|---|---|---|
+| Physique-sport preparation | Helms 2014; Mitchell 2017, 2018; Fagerberg 2018; Chappell 2018; Halliday 2016; Pardue 2017; Schoenfeld 2020 | local citations, historiograph, co-citation, RPYS |
+| Measuring athletes | Graybeal 2020 (bodybuilders, four-compartment model) | only link between lineages |
+| Body composition from photographs | Heymsfield 2018; Farina 2016; Affuso 2018; Tian 2020; Majmudar 2022; Nana 2022; Graybeal 2022, 2023; Klarqvist 2022 | local citations, historiograph, coupling |
+| Bridging reviews | Mocini 2023; Porterfield 2024; Mohammedkhan 2025; Varol 2018 (BodyNet) | bridging coupling front |
+| Ranking and order from images | Niu 2016; Chen 2017; Diaz 2019; Li 2020 (Siamese, disease severity); Lee 2022 (order learning) | local citations, historiograph, niche theme |
+
+Full references are in the [paper](assets/Kecskemeti_Science_Mapping_Bibliometrix.pdf).
+
+## Limitations
+
+The corpus is small (182 papers), so several clusters rest on two to five keywords; author
+keywords are missing for 29 papers (16 %), which under-represents computer vision in the
+co-word maps; cited references come in several spellings, so co-citation counts are lower
+bounds; and the thesaurus is the author's choice (it is published so that it can be changed).

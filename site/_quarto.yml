@@ -1,0 +1,54 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: assets.R
+  resources:
+    - assets/
+
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+  message: false
+
+website:
+  title: "How many weeks out do you look?"
+  description: "Science mapping of the literature on estimating contest-preparation progress from photographs"
+  site-url: "https://eduardkecskemeti.github.io/weeks-out-litsearch/"
+  repo-url: "https://github.com/EduardKecskemeti/weeks-out-litsearch"
+  repo-actions: [source, issue]
+  navbar:
+    left:
+      - href: index.qmd
+        text: Findings
+      - href: data.qmd
+        text: Data & PRISMA
+      - href: methods.qmd
+        text: Methods
+      - text: Results
+        menu:
+          - href: performance.qmd
+          - href: conceptual.qmd
+          - href: intellectual.qmd
+          - href: social.qmd
+      - href: takeaways.qmd
+        text: Takeaways
+      - href: reproduce.qmd
+        text: Reproduce
+    right:
+      - icon: file-earmark-pdf
+        href: assets/Kecskemeti_Science_Mapping_Bibliometrix.pdf
+        text: Paper
+      - icon: github
+        href: "https://github.com/EduardKecskemeti/weeks-out-litsearch"
+  page-footer:
+    left: "Eduard Kecskemeti · Methodology of Research, M.Sc. AI and Distributed Systems, West University of Timișoara · 2026"
+    right: "Scopus records are licensed; this site shows identifiers and aggregates only."
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: true
+    toc-depth: 2
+    fig-align: center
+    tbl-cap-location: top

@@ -1,0 +1,20 @@
+item	section	topic	where_reported
+1	Title	Identify the report as a review	Paper title (science mapping of the literature)
+2	Abstract	Structured summary	Paper abstract
+3	Introduction	Rationale	Paper I.A–B; site Home
+4	Introduction	Objectives (research questions)	Paper I.C (RQ1–RQ4)
+5	Methods	Eligibility criteria	Exclusion codes E1–E12: bibliometric/screening_decisions.py; site Data & PRISMA
+6	Methods	Information sources and date of last search	Scopus, 7 and 9 Nov 2026: search/queries.json; site Data & PRISMA
+7	Methods	Full search strategy	mapping/reference/scopus_queries.tsv; site Data & PRISMA
+8	Methods	Selection process (reviewers, tools)	Two stages; stage 2 by two reviewers in ASReview (kappa 0.27): results/screening_validation.md
+9	Methods	Data collection process	Scopus CSV export with cited references; OpenRefine clean-up replayed by mapping/python/prepare_input.py
+10	Methods	Data items	Bibliographic fields used: authors, affiliations, source, year, author keywords, cited references, citations
+13	Methods	Synthesis methods	Paper II, Table III; mapping/R; site Methods
+16	Results	Study selection (flow diagram)	results/mapping/prisma_flow.svg; site Data & PRISMA
+17	Results	Study characteristics	Paper III.A–C; site Results
+20	Results	Results of syntheses	Paper III.D–I; site Results
+23	Discussion	Interpretation, limitations, implications	Paper IV–V; site Takeaways
+24	Other	Registration and protocol	Not registered (course assignment)
+25	Other	Support	None
+26	Other	Competing interests	None
+27	Other	Availability of data, code and materials	This repository; Scopus records licensed, identifiers public

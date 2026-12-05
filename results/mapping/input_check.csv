@@ -1,0 +1,11 @@
+"value","expected","got","ok"
+"documents",182,182,TRUE
+"sources",111,111,TRUE
+"first_year",2016,2016,TRUE
+"last_year",2025,2025,TRUE
+"articles",106,106,TRUE
+"conference_papers",62,62,TRUE
+"reviews",11,11,TRUE
+"book_chapters",3,3,TRUE
+"records_with_references",182,182,TRUE
+"total_citations",5162,5162,TRUE

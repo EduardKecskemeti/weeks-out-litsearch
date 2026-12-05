@@ -1,0 +1,44 @@
+---
+title: "Intellectual structure"
+---
+
+```{r}
+source("_common.R")
+```
+
+## Co-citation of references
+
+![Co-citation network of the 30 most co-cited references (association strength, Louvain clusters)](assets/cocit.svg){width=65%}
+
+```{r}
+kt(head(rt("cited_references_top"), 12), col.names = c("Cited reference (bibliometrix label)", "Citing papers"),
+   caption = "Most cited references")
+```
+
+The 30 most co-cited references are all physique-sport papers (contest-preparation
+physiology and case studies; dietary intake). Computer-vision references are cited often
+but not together: VGG is the second most cited reference (9 papers) and ResNet the fifth
+(7), yet neither is among the 30 most co-cited.
+
+```{r}
+s <- rt("cocit_sources_clusters")
+kt(aggregate(vertex ~ cluster, s, function(v) paste(v, collapse = ", ")), col.names = c("Cluster", "Co-cited sources"),
+   caption = "Co-citation of cited sources (abbreviations normalised)")
+```
+
+## Historiograph
+
+::: {.column-page}
+![Citations between the 25 most locally cited papers; arrows point from the citing to the cited paper](assets/hist.svg)
+:::
+
+```{r}
+lc <- rt("local_citation_stats"); he <- rt("hist_edges")
+```
+
+The collection contains `r lc$local_citations` local citations; `r lc$papers_cited_locally`
+papers are cited by at least one other paper of the set. The historiograph shows four
+lineages with `r nrow(he)` citation links and no citation between them. The only paper
+about physique athletes in the body-composition lineage is the 2020 comparison of
+body-composition methods in bodybuilders (Graybeal et al.), cited by their 2022 smartphone
+study.

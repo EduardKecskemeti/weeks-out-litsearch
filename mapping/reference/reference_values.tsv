@@ -1,0 +1,11 @@
+value	expected	note
+documents	182	final set after two-stage screening
+sources	111	distinct source titles after OpenRefine cleaning
+first_year	2016
+last_year	2025
+articles	106
+conference_papers	62
+reviews	11
+book_chapters	3
+records_with_references	182	every record carries its cited references
+total_citations	5162	Scopus "Cited by" summed over the 182 records, export of 7 Nov 2026

@@ -1,0 +1,16 @@
+
+digraph prisma {
+  graph [rankdir = TB, splines = ortho, nodesep = 0.5, ranksep = 0.35, fontname = "Helvetica"]
+  node  [shape = box, style = "rounded,filled", fillcolor = "white", color = "#7F7F7F", fontname = "Helvetica", fontsize = 10, width = 3.6]
+  edge  [color = "#7F7F7F", arrowsize = 0.6]
+  id   [label = "Records identified from Scopus\n(5 TITLE-ABS queries, 7 and 9 Nov 2026)\n(n = 819)\lb1v4 Body composition and shape from images: 460\lb2 Physique-sport contest preparation: 176\lb3v5 Order, rank or progression from images: 115\lb4 Artificial intelligence and bodybuilding: 10\lb5 Validation of photo and smartphone body composition: 58\l", fillcolor = "#E8F1F8"]
+  dup  [label = "Records removed before screening:\lduplicates between blocks (n = 0)\l"]
+  scr  [label = "Records screened, stage 1\n(title and abstract)\n(n = 819)"]
+  ex1  [label = "Records excluded, stage 1 (n = 498)\lE1 non-human subject (n = 13)\lE2 other imaging modality (n = 21)\lE3 pose, motion, gait or identification only (n = 68)\lE4 apparel, try-on, rendering or avatars (n = 31)\lE5 diet apps or interventions without image measurement (n = 36)\lE6 other topic or body part (n = 217)\lE7 drugs, toxicology, clinical case reports (n = 30)\lE8 other sport or non-physique population (n = 13)\lE9 clinical imaging without ranking method (n = 29)\lE10 not a research contribution (n = 1)\lE11 depth camera, 3D scanner or point cloud input (n = 39)\l", fontsize = 9]
+  elg  [label = "Records assessed for core relevance, stage 2\n(two reviewers, ASReview)\n(n = 321)"]
+  ex2  [label = "Records excluded, stage 2:\lE12 not core-relevant (n = 139)\l"]
+  inc  [label = "Studies included in the\nbibliometric analysis\n(n = 182)", fillcolor = "#E6F4EF"]
+  {rank = same; id; dup}  {rank = same; scr; ex1}  {rank = same; elg; ex2}
+  id -> scr -> elg -> inc
+  id -> dup  scr -> ex1  elg -> ex2
+}

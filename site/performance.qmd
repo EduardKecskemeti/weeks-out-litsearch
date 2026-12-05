@@ -1,0 +1,72 @@
+---
+title: "Performance: production, sources, authors, documents"
+---
+
+```{r}
+source("_common.R")
+```
+
+## Production and citations
+
+![Papers per year (bars) and mean Scopus citations per paper of each publication year (line)](assets/annual.svg){width=60%}
+
+Production rose from 8 papers in 2016 to 30 in 2025 (annual growth 15.8 %); 58 % of the
+set has appeared since 2022. Mean citations fall from 121 for 2016 papers (one CVPR paper
+with 691 citations) to 4 for 2025 papers.
+
+## Sources: Bradford's law
+
+![Sources ranked by number of papers; shading shows the three Bradford zones](assets/bradford.svg){width=60%}
+
+```{r}
+b <- rt("bradford"); kt(head(b[b$Zone == "Zone 1", c("Rank", "SO", "Freq")], 12), col.names = c("Rank", "Source", "Papers"),
+  caption = "Zone 1: the 12 core sources (63 papers, 35 %)")
+```
+
+The core mixes computer vision (LNCS, CVPR, IEEE TMM, NeurIPS), nutrition, sport science
+and digital health: no single journal is home to this topic.
+
+## Authors: Lotka's law and local citations
+
+![Share of authors with a given number of papers (log-log)](assets/lotka.svg){width=60%}
+
+```{r}
+f <- rt("lotka_fit")
+```
+
+677 of 781 authors (86.7 %) have one paper; the fitted exponent is β = `r round(f$beta, 2)`
+(R² = `r round(f$R2, 2)`), steeper than Lotka's β = 2.
+
+```{r}
+kt(head(rt("local_cited_authors"), 10), col.names = c("Author", "Local citations"),
+   caption = "Most locally cited authors (citations from the other 181 papers)")
+```
+
+## Documents
+
+```{r}
+d <- rt("local_cited_docs")
+kt(head(d[, c("Paper", "Year", "LCS", "GCS")], 12), col.names = c("Document", "Year", "Local citations", "Global citations"),
+   caption = "Most locally cited documents")
+```
+
+Local and global citations rank the documents differently: the most cited paper of the set
+(Niu et al., 2016) is third locally, while the most locally cited one (Mitchell et al.,
+2018, on natural bodybuilding preparation) has 52 global citations.
+
+## Historical roots: reference publication year spectroscopy
+
+::: {.column-page}
+![Cited references per publication year (bars) and deviation from the 5-year median (line)](assets/rpys.svg)
+:::
+
+Peaks: 1986 (Bland & Altman agreement statistics), 1996 (body-composition methods), 2001
+(random forests, ordinal classification), 2010 (hormones of bodybuilders before a contest)
+and 2017–2018 (the natural-bodybuilding case studies and reviews).
+
+## Trend topics
+
+![Author keywords in at least five papers: median year (dot) and interquartile range of years](assets/trend.svg){width=60%}
+
+Sport-science terms are the oldest (2018–2020), deep-learning terms follow (2021–2022),
+and the newest are smartphone, digital anthropometry and Siamese networks (2023–2025).

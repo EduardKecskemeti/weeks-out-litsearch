@@ -1,0 +1,49 @@
+---
+title: "Social structure and research fronts"
+---
+
+```{r}
+source("_common.R")
+```
+
+## Authors
+
+```{r}
+cs <- rt("collab_stats")
+```
+
+The co-authorship network is fragmented: its largest component holds `r cs$largest` of
+`r cs$authors` authors, `r cs$max_authors` of them from one multi-centre paper. Without
+that paper the largest component has `r cs$largest_without` of `r cs$authors_without` authors.
+
+![Collaboration network of the 40 most connected authors (one 51-author paper excluded; Louvain clusters)](assets/collab.svg){width=65%}
+
+Two linked US groups work on digital body composition (Tinsley, Heymsfield, Shepherd) and
+on bodybuilding and body-composition methods in athletes (Graybeal, Schoenfeld, Escalante,
+Trexler). The computer-vision and ranking groups are small and isolated.
+
+## Countries
+
+![Papers by country of the corresponding author: single-country (SCP) and multiple-country (MCP) publications](assets/countries.svg){width=55%}
+
+```{r}
+kt(head(rt("country_links"), 8), col.names = c("Country", "Country", "Joint papers"), caption = "Strongest international links")
+```
+
+## Bibliographic coupling: research fronts
+
+::: {.column-page}
+![Bibliographic coupling of the 60 most coupled papers (Salton's cosine, 49 after removing isolated papers; Louvain clusters)](assets/coupling.svg)
+:::
+
+```{r}
+st <- rt("coupling_stats"); nd <- rt("coupling_nodes")
+lab <- function(n) { p <- strsplit(n, ",")[[1]]; paste(tools::toTitleCase(sub(" .*", "", p[1])), trimws(p[2])) }
+kt(aggregate(name ~ cluster, nd, function(v) paste(sapply(v, lab), collapse = ", ")), col.names = c("Front", "Papers"),
+   caption = sprintf("%d papers in %d fronts (modularity %.2f)", st$nodes, st$clusters, st$modularity))
+```
+
+Two fronts are physique sport and nutrition, two body-composition imaging, three image learning. One
+front connects image learning to body composition: BodyNet (Varol et al., 2018) is coupled
+with the reviews of digital anthropometry by Mocini et al. (2023), Porterfield et al. (2024)
+and Mohammedkhan et al. (2025), the papers in the set that already read both literatures.

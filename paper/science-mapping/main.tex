@@ -1,0 +1,1087 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../../mapping/figures/}}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\definecolor{cbBlue}{HTML}{0072B2}\definecolor{cbOrange}{HTML}{E69F00}\definecolor{cbGreen}{HTML}{009E73}
+\definecolor{cbVerm}{HTML}{D55E00}\definecolor{cbPurple}{HTML}{CC79A7}\definecolor{cbSky}{HTML}{56B4E9}
+\definecolor{cbYellow}{HTML}{F0E442}\definecolor{cbGrey}{HTML}{7F7F7F}\definecolor{cbBrown}{HTML}{8C564B}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{totalnumber}{5}
+\setcounter{dbltopnumber}{2}
+
+\begin{document}
+
+\title{How Many Weeks Out Do You Look?\\
+Science Mapping of the Literature with Bibliometrix}
+
+\author{\IEEEauthorblockN{Eduard Kecskemeti}
+\IEEEauthorblockA{Artificial Intelligence and Distributed Systems (M.Sc.)\\
+West University of Timisoara, Romania\\
+eduard.kecskemeti05@e-uvt.ro}}
+
+\maketitle
+
+\begin{abstract}
+This report continues the bibliographic investigation behind a project that
+estimates contest-preparation progress from physique photographs with pairwise
+ranking. The quantitative search of the previous phase produced 182 core Scopus
+papers (2016--2025). Here the same set is analysed with Bibliometrix and its
+web interface Biblioshiny, with a focus on the science-mapping (SYNTHESIS)
+analyses: thematic map and thematic evolution, factorial analysis, co-citation,
+historiograph, collaboration networks and bibliographic coupling, completed by
+Bradford's and Lotka's laws, local citations, trend topics and reference
+publication year spectroscopy. The maps agree on three research communities,
+physique-sport preparation, digital body-composition measurement and image-based
+learning (3D body shape, ordinal and ranking methods), that share keywords but
+hardly any references or authors. Bodybuilding is the most developed and central
+theme, body composition is the basic theme that the others depend on, and the
+ranking methods are a niche. The oldest roots are agreement statistics (Bland and
+Altman, 1986) and the bodybuilding case studies of 2010--2018. The analyses
+are used to select a short list of sources and documents for the next, full-text
+phase.
+\end{abstract}
+
+\begin{IEEEkeywords}
+bibliometrix, science mapping, thematic map, co-citation, bibliographic coupling,
+body composition, bodybuilding, learning to rank
+\end{IEEEkeywords}
+
+% ===============================================================
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Domain and problem}
+Physique athletes (bodybuilders, physique, figure and bikini competitors) diet
+for several months before a contest. Coaches judge progress mostly by eye, from
+weekly photographs, and estimate how many weeks the athlete still needs (\emph{how
+many weeks out do you look?}). The project behind this report aims to learn that
+judgement from photographs: a Siamese network compares two photographs of the same
+athlete and predicts which one is closer to contest shape, so that a sequence of
+photographs can be ordered and extrapolated without absolute labels such as body
+fat percentage.
+
+The idea draws on three research areas that rarely meet. Body composition and body
+shape can now be estimated from ordinary photographs and smartphone cameras, but
+the validation studies use general or clinical populations, not lean, muscular
+athletes. Sport science describes how body composition changes during contest
+preparation, but measures it with laboratory methods (dual-energy X-ray
+absorptiometry, DXA; bioimpedance; skinfolds). Computer vision has methods for
+learning order, rank or progression from images (ordinal regression, learning to
+rank, Siamese networks), developed mostly for age estimation and disease severity.
+
+\subsection{Previous phase}
+The previous assignment defined five search blocks (Table~\ref{tab:blocks}),
+retrieved 819 Scopus records with title-and-abstract queries, and screened them in
+two stages (the second in ASReview by two reviewers) to 182 core papers. Its
+performance analysis showed a growing (8 papers in 2016, 30 in 2025),
+collaborative (5.4 authors per paper) and scattered literature (111 sources), and
+found that only 5 of 429 citations between included papers cross between the main
+themes. Only one paper applies artificial intelligence to images of bodybuilders.
+
+\begin{table}[t]
+\centering
+\caption{Search blocks of the previous phase and final papers per block}
+\label{tab:blocks}
+\footnotesize
+\begin{tabular}{@{}lp{0.66\columnwidth}r@{}}
+\toprule
+Block & Question & Papers \\
+\midrule
+b1v4 & How are body composition, weight and body shape estimated from ordinary images? & 71 \\
+b2 & How does body composition change during physique-sport (contest) preparation? & 43 \\
+b3v5 & How are order, rank or progression learned from images without absolute labels? & 49 \\
+b4 & How has artificial intelligence been applied to bodybuilding? & 1 \\
+b5 & How accurate are body-composition estimates from photographs and smartphone cameras? & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Purpose of this phase and research questions}
+The project is still in the documentation phase. Counting papers told us how much
+exists and who writes it; it did not tell us how the topics are organised, which
+documents the fields are built on, or which few sources should be read in full
+first. Science mapping~\cite{Zupic2015} answers these questions from the same
+records: co-word analysis maps the topics~\cite{Callon1991}, co-citation and the
+citation historiograph map the intellectual base~\cite{Small1973,Garfield2004},
+co-authorship maps the social structure, and bibliographic coupling groups the
+current research fronts~\cite{Kessler1963}. We use them to answer four questions:
+\begin{description}
+  \item[RQ1] What is the \emph{conceptual structure} of the field: which themes
+  exist, how central and developed are they, and how have they evolved from 2016
+  to 2025?
+  \item[RQ2] What is its \emph{intellectual structure}: which references and
+  documents is each theme built on, and do the themes cite each other?
+  \item[RQ3] What is its \emph{social structure}: which author groups and
+  countries produce it, and do they work across themes?
+  \item[RQ4] Which \emph{sources} (journals, documents, authors) should the
+  full-text review of the next phase start from?
+\end{description}
+
+% ===============================================================
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Data}
+The corpus is the final set of the previous phase: 182 Scopus records (106
+articles, 62 conference papers, 11 reviews, 3 book chapters) published 2016--2025,
+retrieved on 7 and 9 November 2026 with five title-and-abstract queries. The
+queries combine one keyword matrix per block, built from the Medical Subject
+Headings (MeSH) and the ACM Computing Classification System; for example, block b2
+is
+\begin{flushleft}\footnotesize\ttfamily
+TITLE-ABS((bodybuilder OR bodybuilding OR "physique athlete" OR "physique
+competitor" OR "physique competition" OR "contest preparation" OR "competition
+preparation") AND ("body composition" OR "body fat" OR "fat loss" OR "weight
+loss" OR "energy restriction" OR "lean mass" OR "fat mass"))
+\end{flushleft}
+restricted to 2016--2025, English, and articles, reviews, conference papers and
+book chapters. Against a gold standard of 48 known relevant papers indexed by
+Scopus the search reaches a recall of 0.92. Web of Science served only as a
+cross-check in the previous phase, so the analysis uses the Scopus records alone.
+
+The records were exported as Scopus CSV with all fields, including the cited
+references (all 182 records have them, 6{,}680 references in total). Author
+keywords, index keywords and affiliations had already been cleaned in OpenRefine
+(fingerprint and nearest-neighbour clustering, acronyms merged with their full
+form). The cleaned file was imported with
+\emph{Data $\rightarrow$ Import or Load $\rightarrow$ Import raw file(s)}, database
+\emph{Scopus}, author names as surname and initials. The \emph{Missing Data} check
+reports all fields complete except DOI (4.4\% missing), Keywords Plus (11.0\%),
+author keywords (15.9\%), corresponding author (20.9\%) and Web of Science
+categories (100\%, which Scopus does not provide).
+
+\subsection{Thesaurus and stop words}
+Co-word analyses count each spelling as a separate term. On top of the OpenRefine
+cleaning, a thesaurus of 14 rules (Table~\ref{tab:thesaurus}) merges terms that
+name the same concept at the level of a theme: the population and the sport
+(\emph{bodybuilders}, \emph{bodybuilding}), singular and phrase variants, and the
+ranking synonyms that the search block itself treats as one concept. Two
+generic terms (\emph{learning}, \emph{technology}) are removed as stop words. Both
+lists are passed to the analyses as Biblioshiny's \emph{synonyms} and \emph{terms
+to remove} files. The data cleaning of the previous phase kept
+\emph{bodybuilders} and \emph{bodybuilding} apart, because the data should keep
+what the authors wrote; for theme detection they are one concept. Without the
+thesaurus, Biblioshiny's thematic map splits the bodybuilding theme into a
+\emph{nutrition, dieting, bodybuilders} cluster and a \emph{bodybuilding,
+resistance training} cluster that sits inside the body-composition theme.
+
+\begin{table}[t]
+\centering
+\caption{Analysis thesaurus for author keywords (first term = label kept)}
+\label{tab:thesaurus}
+\footnotesize
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.62\columnwidth}@{}}
+\toprule
+Label & Merged variants \\
+\midrule
+bodybuilding & bodybuilders \\
+physique & physique athletes \\
+contest preparation & competition preparation, pre-contest \\
+diet & dieting \\
+anthropometry & anthropometric, anthropometric measurements, anthropometric features \\
+body composition & body composition assessment \\
+body fat & body fat percentage \\
+fat-free mass & lean body mass, lean mass \\
+smartphone & smartphone application \\
+learning to rank & pair-wise ranking, pairwise comparison, ranking loss \\
+3D reconstruction & human body reconstruction \\
+peak week & peaking \\
+multimodal learning & multimodal \\
+silhouette & shape from silhouette \\
+\midrule
+\emph{removed} & learning, technology \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tools}
+The analyses were explored interactively in Biblioshiny 5.0 and reproduced with
+the Bibliometrix R package~\cite{Aria2017} (version 5.6.0, R 4.5.3), which runs the
+same functions as the interface (\texttt{convert2df}, \texttt{biblioAnalysis},
+\texttt{thematicMap}, \texttt{thematicEvolution}, \texttt{conceptualStructure},
+\texttt{biblioNetwork}, \texttt{histNetwork}, \texttt{rpys}). The script makes
+every number and layout in this report reproducible and lets the figures be
+drawn in pgfplots and TikZ from the exported tables, so that each figure in this
+report is vector graphics and every value in it can be checked. Biblioshiny
+counts authors by name (781 authors), while the previous report counted them by
+Scopus author ID (788); Biblioshiny's international co-authorship (23.6\%) uses
+the uncleaned affiliation string and is slightly lower than the 25\% obtained
+from the cleaned affiliations.
+
+\subsection{Biblioshiny options and the analyses chosen}
+Biblioshiny groups its analyses in five menus. \emph{Overview}, \emph{Sources},
+\emph{Authors}, \emph{Documents} and \emph{Words} (under ANALYSIS) describe the
+collection; SYNTHESIS holds the science-mapping analyses: \emph{Conceptual
+Structure} (co-occurrence network, thematic map, thematic evolution, factorial
+analysis), \emph{Intellectual Structure} (co-citation network, historiograph),
+\emph{Social Structure} (collaboration network, countries' collaboration world
+map) and \emph{Coupling} (bibliographic coupling). Each analysis has an options
+panel; the ones that change the result are the field (Keywords Plus, author
+keywords, all keywords, titles, abstracts), n-grams, stemming, the number of
+items, a minimum frequency, the normalisation of the network (none, association,
+Jaccard, Salton, inclusion, equivalence), the clustering algorithm (edge
+betweenness, InfoMap, leading eigenvalues, Leiden, Louvain, spinglass, walktrap)
+and the layout. Table~\ref{tab:analyses} lists the analyses we kept, the settings
+chosen and why.
+
+Three choices apply throughout. \emph{Author keywords} are used for all co-word
+analyses: Keywords Plus in Scopus are dominated by MeSH check tags (\emph{human},
+\emph{male}, \emph{female}, \emph{adult} occur in 56--75 papers) that describe
+study design rather than topic, and titles and abstracts give many generic
+n-grams. Clustering uses \emph{walktrap}~\cite{Pons2006}, Biblioshiny's default
+for the thematic map, and \emph{Louvain}~\cite{Blondel2008} for the networks; both
+gave the same partition at the level of the three communities. Networks are
+normalised by \emph{association strength}~\cite{vanEck2009}, except bibliographic
+coupling, where Salton's cosine corrects for the very different lengths of the
+reference lists (a median of 61 references for reviews, 37 for articles and 23
+for conference papers).
+
+The analyses left out are the three-field plot (useful, but it repeats the
+author, keyword and source rankings of the previous report), the co-occurrence
+network (its clusters are the ones of the thematic map, which also positions
+them), the countries' world map (it shows the same links as the collaboration
+counts in Section~\ref{sec:social} on a map with mostly empty areas) and the
+coupling map by authors and sources (too few items per unit at 182 papers).
+
+\begin{table*}[t]
+\centering
+\caption{Analyses kept, Biblioshiny menu, settings and purpose. DE = author keywords; CR = cited references; n = number of items shown.}
+\label{tab:analyses}
+\footnotesize
+\begin{tabular}{@{}p{0.16\textwidth}p{0.17\textwidth}p{0.33\textwidth}p{0.27\textwidth}@{}}
+\toprule
+Analysis & Menu & Settings & Purpose \\
+\midrule
+Annual production, citations per year & Overview & -- & growth and maturity of the field \\
+Bradford's law~\cite{Bradford1934} & Sources & -- & core sources to search and read \\
+Lotka's law~\cite{Lotka1926} & Authors & -- & concentration of authorship \\
+Local citations & Documents, Authors & citations from the 182 papers only & documents and authors the field itself builds on \\
+Reference publication year spectroscopy~\cite{Marx2014} & Documents & cited years 1950--2025, deviation from 5-year median & historical roots \\
+Trend topics & Words & DE, min.\ frequency 4, 3 words per year, thesaurus & when each topic was active \\
+Thematic map~\cite{Cobo2011} & SYNTHESIS / Conceptual & DE, 250 words, min.\ frequency 3, walktrap, thesaurus & themes by centrality and density (RQ1) \\
+Thematic evolution & SYNTHESIS / Conceptual & DE, cuts after 2020 and 2022, min.\ frequency 2, walktrap & theme flows over time (RQ1) \\
+Factorial analysis & SYNTHESIS / Conceptual & DE, multiple correspondence analysis (MCA), terms in $\geq 4$ papers, $k$ chosen automatically & latent dimensions of the vocabulary (RQ1) \\
+Co-citation network~\cite{Small1973} & SYNTHESIS / Intellectual & CR (papers), n = 30, association, Louvain; also cited sources & intellectual base (RQ2) \\
+Historiograph~\cite{Garfield2004} & SYNTHESIS / Intellectual & 25 most locally cited papers & citation lineages inside the set (RQ2) \\
+Collaboration network & SYNTHESIS / Social & authors, n = 40, Louvain; countries & research groups (RQ3) \\
+Bibliographic coupling~\cite{Kessler1963} & SYNTHESIS / Coupling & documents by CR, n = 60, Salton, Louvain & current research fronts and bridging papers (RQ2, RQ4) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Workflow}
+Fig.~\ref{fig:workflow} summarises the procedure. Each analysis was first run in
+Biblioshiny with its default settings, then with the alternatives in its options
+panel (field, normalisation, clustering, number of items); the setting kept is the
+one whose clusters can be explained by the papers behind them. The results tables
+were then exported from the R script and drawn as figures. The last step reads the
+maps together to answer RQ4.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=#1,fill=#1!10,rounded corners=2pt,align=center,font=\scriptsize,minimum width=2.5cm,minimum height=0.75cm,inner sep=2pt},
+  box/.default=cbGrey,
+  arr/.style={-{Stealth[length=4pt]},thick,cbGrey},
+  node distance=0.45cm and 0.32cm]
+\node[box=cbBlue] (q) {Scopus queries\\5 blocks, 2016--2025};
+\node[box=cbBlue,right=of q] (s) {819 records};
+\node[box=cbBlue,right=of s] (sc) {Two-stage screening\\(ASReview): 182 core};
+\node[box=cbOrange,below=of sc] (or) {OpenRefine cleaning\\keywords, affiliations};
+\node[box=cbOrange,left=of or] (imp) {Biblioshiny import\\Scopus CSV};
+\node[box=cbOrange,left=of imp] (th) {Thesaurus (14 rules)\\stop words (2)};
+\node[box=cbGreen,below=of th] (an) {ANALYSIS\\sources, authors,\\documents, words};
+\node[box=cbGreen,below=of imp] (syn) {SYNTHESIS\\conceptual, intellectual,\\social, coupling};
+\node[box=cbGreen,below=of or] (opt) {Options compared:\\field, normalisation,\\clustering, n};
+\node[box=cbPurple,below=of an] (rl) {Reading list\\(RQ4)};
+\node[box=cbPurple,below=of syn] (r) {R script (bibliometrix)\\tables and layouts};
+\node[box=cbPurple,below=of opt] (fig) {pgfplots / TikZ\\figures};
+\draw[arr] (q) -- (s); \draw[arr] (s) -- (sc); \draw[arr] (sc) -- (or); \draw[arr] (or) -- (imp); \draw[arr] (imp) -- (th);
+\draw[arr] (th) -- (an); \draw[arr] (imp) -- (syn); \draw[arr,<->] (syn) -- (opt);
+\draw[arr] (an) -- (r); \draw[arr] (syn) -- (r); \draw[arr] (r) -- (fig); \draw[arr] (r) -- (rl);
+\end{tikzpicture}
+\caption{Workflow of the science-mapping phase. Blue: data from the previous phase; orange: preparation; green: Biblioshiny analyses; purple: reproduction and output.}
+\label{fig:workflow}
+\end{figure}
+
+% ===============================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Overview and sources}
+\label{sec:sources}
+The collection spans 111 sources, grows by 15.8\% a year and has a mean document
+age of 4.3 years. Production rose from 8 papers in 2016 to 30 in 2025, while the
+mean citations per paper fall from 121 for 2016 papers (driven by one CVPR paper
+with 691 citations~\cite{Niu2016}) to 4 for 2025 papers (Fig.~\ref{fig:annual}).
+The drop after 2020 (54 citations per paper for 2020, 12 for 2021) partly
+reflects the shorter time that recent papers have had to be cited; the field is
+young, and 58\% of it (106 papers) has appeared since 2022.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{annual}
+\caption{Papers per year (bars) and mean Scopus citations per paper of each publication year (line).}
+\label{fig:annual}
+\end{figure}
+
+Bradford's law~\cite{Bradford1934} divides the sources into three zones that each
+hold about a third of the papers (Fig.~\ref{fig:bradford}). The core (zone 1) has
+12 sources and 63 papers (35\%): Lecture Notes in Computer Science (12), the
+Journal of Strength and Conditioning Research, Nutrients and the CVPR proceedings
+(7 each), IEEE Access and npj Digital Medicine (5 each), the European Journal of
+Clinical Nutrition and IEEE Transactions on Multimedia (4 each), and NeurIPS, the
+British Journal of Nutrition, the International Journal of Sport Nutrition and
+Exercise Metabolism and the Journal of Functional Morphology and Kinesiology (3
+each). Zone 2 has 39 sources and zone 3 has 60 sources with one paper each. The
+core mixes the three communities: four computer-vision venues and IEEE Access,
+three nutrition journals, three sport-science journals and one digital-health
+journal.
+No single journal is a natural home for the project; the reading in the next phase
+must cover at least one core source from each side.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{bradford}
+\caption{Bradford's law: sources ranked by number of papers; shading shows the three zones with their number of sources.}
+\label{fig:bradford}
+\end{figure}
+
+\subsection{Authors}
+\label{sec:authors}
+Authorship is concentrated, more than Lotka's law~\cite{Lotka1926} predicts:
+677 of the 781 authors (86.7\%) have one paper in the set, and the fitted
+exponent of the size-frequency distribution is $\beta = 2.60$ ($R^2 = 0.94$),
+steeper than the classic $\beta = 2$ (Fig.~\ref{fig:lotka}). A few authors with
+10--13 papers (G.~M.~Tinsley, S.~B.~Heymsfield, A.~J.~Graybeal) sit above both
+curves.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{lotka}
+\caption{Lotka's law: share of authors with a given number of papers (log-log), with the fit computed by Bibliometrix and the classic inverse-square law.}
+\label{fig:lotka}
+\end{figure}
+
+Local citations, the citations a paper or author receives from the other 181
+papers, show who the field itself builds on. The set contains 395 local
+citations, and 81 papers are cited at least once by another paper of the set. The
+most locally cited authors are Heymsfield (60 local citations), Tinsley (52),
+Graybeal (44), Trexler (42), Hackett, Mitchell and O'Connor (31 each),
+Schoenfeld and Shepherd (30 each): all of them from body composition or sport
+science. None of the authors of the highly cited computer-vision papers
+appears in the top ten, because those papers are cited mostly from outside the
+set.
+
+\subsection{Documents and historical roots}
+\label{sec:documents}
+Table~\ref{tab:lcs} compares the local citation score (LCS) with the global
+Scopus citations (GCS) of the most locally cited documents. The two rankings
+differ: the most cited paper of the set (Niu et al.~\cite{Niu2016}, 691 global
+citations) is only third locally, while the most locally cited paper, Mitchell et
+al.~\cite{Mitchell2018} on the physiology of natural bodybuilding preparation,
+has 52 global citations. For the project, LCS is the better guide: it marks the
+documents the other papers of the same topic rely on.
+
+\begin{table}[t]
+\centering
+\caption{Most locally cited documents. LCS = citations from the 182 papers; GCS = all Scopus citations.}
+\label{tab:lcs}
+\footnotesize
+\begin{tabular}{@{}lp{0.42\columnwidth}rr@{}}
+\toprule
+Document & Topic & LCS & GCS \\
+\midrule
+Mitchell 2018~\cite{Mitchell2018} & physiology of natural bodybuilding preparation & 18 & 52 \\
+Majmudar 2022~\cite{Majmudar2022} & smartphone-camera adiposity, validation & 17 & 66 \\
+Niu 2016~\cite{Niu2016} & ordinal regression with CNN, age & 16 & 691 \\
+Heymsfield 2018~\cite{Heymsfield2018} & digital anthropometry, review & 16 & 130 \\
+Chappell 2018~\cite{Chappell2018} & nutrition strategies of natural bodybuilders & 14 & 71 \\
+Mitchell 2017~\cite{Mitchell2017} & evidence-based nutrition in bodybuilders & 13 & 59 \\
+Chen 2017~\cite{Chen2017} & ranking-CNN for age estimation & 13 & 235 \\
+Schoenfeld 2020~\cite{Schoenfeld2020} & bodybuilding preparation, case study & 12 & 44 \\
+Pardue 2017~\cite{Pardue2017} & contest preparation, case study & 12 & 46 \\
+Halliday 2016~\cite{Halliday2016} & figure competitor, case study & 12 & 38 \\
+Affuso 2018~\cite{Affuso2018} & body composition from digital images & 10 & 27 \\
+Farina 2016~\cite{Farina2016} & smartphone app for body composition & 9 & 33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reference publication year spectroscopy~\cite{Marx2014} counts the 6{,}637
+distinct cited references by their publication year and marks the years that
+are cited more than their neighbours (Fig.~\ref{fig:rpys}). Apart from the
+recent years, which every young field cites most, the peaks point to the roots
+of each community: 1986 (Bland and Altman's agreement statistics, cited in
+several spelling variants by the validation studies), 1996 (body-composition
+references such as Heyward's \emph{Applied Body Composition Assessment}), 2001
+(Breiman's random forests and an early ordinal-classification method), 2010
+(Maestu et al.\ on hormones and energy balance of bodybuilders before a contest)
+and 2017--2018, the year of the most cited single references: Mitchell et
+al.~\cite{Mitchell2018} (cited by 15 papers), Fagerberg's review of low energy
+availability~\cite{Fagerberg2018} (10) and Chappell et al.~\cite{Chappell2018}.
+The most cited older references are Helms et al.'s nutrition
+recommendations for natural bodybuilding~\cite{Helms2014} (10) and Hackett et
+al.'s survey of bodybuilders' training practices~\cite{Hackett2013} (9), together
+with the VGG (9) and ResNet (7) image-recognition networks.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{rpys}
+\caption{Reference publication year spectroscopy: number of cited references per publication year (bars) and deviation from the 5-year median (line). The labels name the references behind the peaks. The negative deviation after 2019 only reflects that recent years are still being cited.}
+\label{fig:rpys}
+\end{figure*}
+
+\subsection{Trend topics}
+\label{sec:trends}
+Fig.~\ref{fig:trend} places each author keyword used in at least five papers on
+the time axis. The sport-science vocabulary is the oldest: \emph{resistance
+training} (median year 2018), \emph{diet} and \emph{nutrition} (2019),
+\emph{contest preparation}, \emph{physique} and \emph{fat loss} (2020). The
+method vocabulary of computer vision follows (\emph{convolutional neural network}
+2021, \emph{deep learning} and \emph{learning to rank} 2022). The newest topics
+are the measurement terms of consumer imaging (\emph{computer vision},
+\emph{anthropometry}, \emph{digital anthropometry}, \emph{obesity} 2023;
+\emph{smartphone} and \emph{body fat} 2024) and \emph{Siamese network} (2025).
+The project's own combination, Siamese networks on smartphone photographs for
+body composition, is where the most recent topics meet.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{trend}
+\caption{Trend topics: author keywords in at least five papers (after the thesaurus), with the median year (dot, size = papers) and the interquartile range of the years of the papers that use them.}
+\label{fig:trend}
+\end{figure}
+
+\subsection{Conceptual structure (RQ1)}
+\label{sec:conceptual}
+\paragraph*{Thematic map}
+The thematic map~\cite{Cobo2011} clusters the co-occurrence network of author
+keywords and places each cluster by its \emph{centrality} (Callon's measure of
+the links to other clusters, i.e.\ relevance) and its \emph{density} (the
+internal links, i.e.\ development)~\cite{Callon1991}. With the thesaurus, the
+walktrap algorithm finds 12 themes (modularity 0.65; Fig.~\ref{fig:tmap}):
+\begin{itemize}
+\item \emph{Motor themes} (central and developed): \emph{bodybuilding}
+(bodybuilding, contest preparation, diet, physique, nutrition; 12 keywords),
+\emph{peak week} (protein, carbohydrate, bikini, figure) and \emph{silhouette}
+(human shape estimation, generative adversarial networks, synthetic data).
+\item \emph{Basic themes} (central, less developed): \emph{body composition}, the
+largest cluster (140 occurrences, 16 keywords: anthropometry, computer vision,
+body fat, digital anthropometry, obesity, smartphone, DXA, mobile health),
+\emph{deep learning} (CNN, machine learning, ordinal regression, age estimation,
+multi-task learning) and \emph{fat-free mass} (fat mass, bioelectrical impedance).
+\item \emph{Niche themes} (developed, peripheral): \emph{learning to rank}
+(computer-aided diagnosis, endoscopy, active learning, relative annotation),
+\emph{Siamese network} (multimodal and self-supervised learning, longitudinal
+analysis, Alzheimer's disease) and \emph{2D image}.
+\item \emph{Emerging or declining themes}: \emph{resistance training} (fat loss,
+muscle hypertrophy), \emph{3D reconstruction} and \emph{3D from single images}.
+\end{itemize}
+Two findings matter for the project. First, \emph{computer vision} and
+\emph{digital anthropometry} belong to the body-composition theme, not to the
+deep-learning theme: image-based measurement has become part of body-composition
+research. Second, the ranking and Siamese methods the project needs are niche
+themes, developed inside medical imaging and only weakly linked to the rest of
+the field.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{thematic_map}
+\caption{Thematic map of author keywords (walktrap clustering, rank-transformed centrality and density as in Biblioshiny). Bubble size = keyword occurrences in the theme; labels = the most frequent keywords. Green: physique sport; orange: body-composition measurement; blue: image-based methods.}
+\label{fig:tmap}
+\end{figure}
+
+\paragraph*{Thematic evolution}
+Splitting the set into 2016--2020 (58 papers), 2021--2022 (40) and 2023--2025 (84)
+shows how the themes merge (Fig.~\ref{fig:te}). In the first period
+\emph{bodybuilding}, \emph{body composition}, \emph{deep learning} and a small
+\emph{neural networks} theme are separate. From the first to the second period,
+the neural-network keywords flow into \emph{body composition} (inclusion index
+0.50), and in the third period \emph{body composition} is the dominant theme (70
+occurrences), fed by the earlier body-composition theme (inclusion 0.75) and by
+\emph{bodybuilding}. The bodybuilding theme of 2021--2022 also gives rise to a
+separate \emph{DXA} theme in 2023--2025 (inclusion 0.50), and \emph{deep learning}
+splits into \emph{deep learning} and \emph{learning to rank}. The direction of
+the field is the direction of the project: measurement of the body moves from the
+laboratory into images, and the sport-science theme contributes its measurement
+methods rather than staying apart.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[scale=1]{te}
+\caption{Thematic evolution of author keywords in three periods (papers per period in brackets). Bars = themes (height and number = keyword occurrences); bands = keyword flows between themes, width proportional to the inclusion index (share of shared keywords).}
+\label{fig:te}
+\end{figure*}
+
+\paragraph*{Factorial analysis}
+Multiple correspondence analysis~\cite{Le2008} of the 30 author keywords used in
+at least four papers gives the map of Fig.~\ref{fig:mca}. The first dimension
+(42.0\% of the inertia after Benzécri's correction) separates the
+physique-sport vocabulary (\emph{diet}, \emph{nutrition}, \emph{contest
+preparation}, \emph{physique}, \emph{resistance training}) from everything else.
+The second (28.6\%) separates the image-learning methods (\emph{Siamese network},
+\emph{multimodal learning}, \emph{computer-aided diagnosis}, \emph{CNN},
+\emph{deep learning}) from body-composition measurement (\emph{mobile health},
+\emph{smartphone}, \emph{digital anthropometry}, \emph{obesity},
+\emph{body composition}). $k$-means on the first two dimensions finds the same three
+groups (9, 12 and 9 keywords). \emph{Peak week} and \emph{muscle hypertrophy} lie
+between bodybuilding and the origin, and \emph{anthropometry}, \emph{silhouette}
+and \emph{computer vision} between the image and the measurement groups: these are
+the bridging terms.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{mca}
+\caption{Factorial analysis (multiple correspondence analysis) of the 30 author keywords used in at least four papers; colours are the three $k$-means clusters.}
+\label{fig:mca}
+\end{figure*}
+
+\subsection{Intellectual structure (RQ2)}
+\label{sec:intellectual}
+\paragraph*{Co-citation}
+The co-citation network~\cite{Small1973} of the 30 references most often cited
+together (Fig.~\ref{fig:cocit}) consists entirely of physique-sport literature:
+Mitchell et al.~\cite{Mitchell2018}, Helms et al.~\cite{Helms2014},
+Fagerberg~\cite{Fagerberg2018}, Hackett et al.~\cite{Hackett2013}, Halliday et
+al.~\cite{Halliday2016} and the case studies of contest preparation, in two
+clusters: the physiology of contest preparation, its case studies and low energy
+availability (blue in Fig.~\ref{fig:cocit}), and dietary intake and nutrition
+strategies (orange). Computer-vision references are cited often but not \emph{together}:
+the VGG network is the second most cited reference of the whole set (9 papers)
+and ResNet the fifth (7), but neither enters the 30 most co-cited references,
+because the computer-vision papers cite short, diverse reference lists, whereas
+the sport-science reviews cite the same core of case studies. The co-citation of
+cited sources confirms this: its two clusters are clinical nutrition (American and
+European Journal of Clinical Nutrition, Nutrients, PLOS ONE, Obesity) and sport
+science (Journal of Strength and Conditioning Research, Sports Medicine,
+International Journal of Sport Nutrition and Exercise Metabolism), while the most
+cited computer-vision source, IEEE Transactions on Pattern Analysis and Machine
+Intelligence (51 citations), stays outside both. Scopus writes the source names of
+the cited references in many forms (with and without full stops); they had to be
+normalised before the source analysis.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{cocit}
+\caption{Co-citation network of the 30 most co-cited references (association strength, Louvain clusters; one isolated reference removed). Node size = co-citation degree; edge width = co-citations. Only the 12 most connected references are labelled; Helms 2014 and Pardue 2017 appear twice because two different works share the first author and year.}
+\label{fig:cocit}
+\end{figure}
+
+\paragraph*{Historiograph}
+The historiograph~\cite{Garfield2004} draws the citations between the 25 most
+locally cited papers along the time axis (Fig.~\ref{fig:hist}). It shows four
+separate lineages with 43 citation links. The physique-sport lineage starts from
+the 2016--2017 case studies (Halliday, Pardue, Mitchell) and is the densest:
+most of the later papers cite Mitchell et al.~2017 or 2018. The digital
+body-composition lineage starts with a smartphone application (Farina et
+al.~\cite{Farina2016}) and runs through Affuso et al.~\cite{Affuso2018}, the
+critical review of Heymsfield et al.~\cite{Heymsfield2018} and Tian et
+al.~\cite{Tian2020} to the validation studies of 2022--2023~\cite{Majmudar2022,
+Nana2022,Graybeal2022,Graybeal2023,McCarthy2023}. The ordinal-regression lineage
+(Niu~\cite{Niu2016} $\rightarrow$ Chen~\cite{Chen2017}, Diaz~\cite{Diaz2019}) and
+the 3D-shape lineage (Dibra~\cite{Dibra2016} $\rightarrow$ Varol~\cite{Varol2018})
+are short and isolated. No citation links the lineages. The only paper about physique athletes in the
+body-composition lineage is the 2020 comparison of body-composition methods in
+male and female bodybuilders against a four-compartment model by Graybeal et
+al.~\cite{Graybeal2020}, cited by their 2022 smartphone study~\cite{Graybeal2022};
+it is the closest link between the two sides of the project.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[scale=1]{hist}
+\caption{Historiograph of the 25 most locally cited papers (plus one cited paper they link to). Arrows point from the citing to the cited paper; node size = local citations; lanes = citation lineages.}
+\label{fig:hist}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{coupling}
+\caption{Bibliographic coupling of documents (60 most coupled papers by Salton's cosine, 49 after removing isolated papers; Louvain clusters; node size = coupling strength). Labels: first author and year.}
+\label{fig:coupling}
+\end{figure*}
+
+\subsection{Social structure (RQ3)}
+\label{sec:social}
+The co-authorship network of all 182 papers is fragmented: its largest connected
+component holds 257 of the 781 authors (32.9\%), and 51 of these come from a
+single multi-centre paper on ranking the severity of retinopathy of prematurity;
+without it, the largest component has 188 of 737 authors. Without that paper (it would otherwise
+fill the network with one group), the 40 most connected authors form seven
+groups (Fig.~\ref{fig:collab}). The two largest are linked: one around Tinsley,
+Heymsfield and Shepherd (25 papers, digital body composition and its validation)
+and one around Graybeal, Schoenfeld, Escalante, Trexler and Brandner (21 papers,
+bodybuilding and body-composition methods in athletes). A third group (Esco,
+Fedewa, Sullivan; 6 papers) works on smartphone body-composition apps. The
+computer-vision and ranking groups are small and isolated: Bise, Uchida and
+colleagues (learning to rank for endoscopic images), Zhang and Zhu (ordinal
+regression and ranking losses), and Li, Chang and Kalpathy-Cramer (Siamese
+networks for disease severity). The
+people who could connect the project's two sides are the US sport-science and
+body-composition groups that already measure athletes with smartphone imaging.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{collab}
+\caption{Collaboration network of the 40 most connected authors (one 51-author paper excluded; Louvain clusters; the two most connected authors of each group are labelled).}
+\label{fig:collab}
+\end{figure}
+
+At country level (Fig.~\ref{fig:countries}), 147 papers have a corresponding
+author with a country. The USA leads with 48 papers, of which 40 are written by
+US teams alone; Korea (12) and Japan (4) publish only with national teams, while
+Italy and Spain publish most of their papers with foreign partners. The strongest
+international links all involve the USA: with China (6 papers), Italy (5), the UK,
+Spain and New Zealand (4 each); outside the USA only UK--New Zealand (3) and
+Italy--Spain (3) recur. Of 49 countries, 32 have at least one international
+link.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{countries}
+\caption{Papers by country of the corresponding author, split into single-country (SCP) and multiple-country (MCP) publications.}
+\label{fig:countries}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Reading list for the full-text phase, derived from the maps. LC = locally cited; H = historiograph; CC = co-citation hub; BC = coupling front; RP = RPYS peak.}
+\label{tab:reading}
+\footnotesize
+\begin{tabular}{@{}p{0.21\textwidth}p{0.47\textwidth}p{0.24\textwidth}@{}}
+\toprule
+Group (project question) & Documents & Evidence \\
+\midrule
+Physique-sport preparation: how body composition changes before a contest & Helms et al.\ 2014~\cite{Helms2014}; Mitchell et al.\ 2017, 2018~\cite{Mitchell2017,Mitchell2018}; Fagerberg 2018~\cite{Fagerberg2018}; Chappell et al.\ 2018~\cite{Chappell2018}; case studies~\cite{Halliday2016,Pardue2017,Schoenfeld2020} & LC, H, CC, RP \\
+Measuring athletes & Graybeal et al.\ 2020~\cite{Graybeal2020} (bodybuilders, four-compartment model) & only H link between lineages \\
+Body composition from photographs & Heymsfield et al.\ 2018~\cite{Heymsfield2018}; Farina 2016~\cite{Farina2016}; Affuso 2018~\cite{Affuso2018}; Tian 2020~\cite{Tian2020}; Majmudar 2022~\cite{Majmudar2022}; Nana 2022~\cite{Nana2022}; Graybeal 2022, 2023~\cite{Graybeal2022,Graybeal2023}; Klarqvist 2022~\cite{Klarqvist2022} & LC, H, BC \\
+Bridging reviews & Mocini 2023~\cite{Mocini2023}; Porterfield 2024~\cite{Porterfield2024}; Mohammedkhan 2025~\cite{Mohammedkhan2025}; BodyNet~\cite{Varol2018} & BC (bridging front) \\
+Ranking and order from images & Niu 2016~\cite{Niu2016}; Chen 2017~\cite{Chen2017}; Diaz 2019~\cite{Diaz2019}; Li 2020 (Siamese, disease severity)~\cite{Li2020}; Lee 2022 (order learning)~\cite{Lee2022} & LC, H, BC, niche theme \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Bibliographic coupling: research fronts}
+\label{sec:coupling}
+Two papers are coupled when they cite the same references~\cite{Kessler1963};
+unlike co-citation, coupling groups the papers of the set themselves and is
+stable from the day they are published. The 60 most strongly coupled papers
+(Salton's cosine; 49 after removing isolated papers) form eight fronts with a
+modularity of 0.61 (Fig.~\ref{fig:coupling}). Two are physique sport and
+nutrition (the case studies and surveys around Chappell, Schoenfeld, Escalante,
+Roberts and Tinsley, and a second group of reviews and interventions around
+Halliday and Ruiz-Castellano, joined by the body-composition studies of
+Nescolarde and Graybeal 2025), two are body-composition imaging (Majmudar and
+Klarqvist; Graybeal 2022 and Thomas), and
+three are image learning (body shape and BMI from images with age estimation
+around Dibra, Chen, Diaz and Zhu; ordinal regression by Shin and Li; order
+learning by Lee and Wang). One front connects image learning to
+body composition: BodyNet~\cite{Varol2018} is coupled with the reviews of
+digital anthropometry and body measurement from images by Mocini et
+al.~\cite{Mocini2023}, Porterfield et al.~\cite{Porterfield2024} and
+Mohammedkhan et al.~\cite{Mohammedkhan2025}. These reviews are the papers in the
+set that already read both literatures.
+
+\subsection{Selecting the sources for the next step (RQ4)}
+\label{sec:selection}
+The analyses point to the same small set of documents from different angles: a
+document that is locally cited (Table~\ref{tab:lcs}), a root of a lineage in the
+historiograph, a hub of the co-citation network, or a member of a bridging
+coupling front. Table~\ref{tab:reading} combines them into the reading list for
+the full-text phase, one group per research question of the project. The
+journals to monitor are the Bradford core, in particular the Journal of Strength
+and Conditioning Research and the Journal of the International Society of Sports
+Nutrition (physique sport), npj Digital Medicine, the European and American
+Journal of Clinical Nutrition and Nutrients (image-based body composition), and
+the CVPR proceedings and NeurIPS (ranking methods).
+
+% ===============================================================
+\section{Takeaways for the Project}
+\label{sec:takeaways}
+The maps were made to guide the next phase, so this section states what they
+change in the project plan.
+
+\paragraph*{1. The contribution is the combination, not a new component}
+Every ingredient the project needs exists: body composition from photographs is a
+basic theme with a recent validation literature, contest preparation is the most
+developed theme of the set, and ranking from image pairs is an established (if
+niche) method. What does not exist is a paper that joins them: the historiograph
+has no citation between the lineages and the co-citation core contains no
+computer-vision reference. The project should be framed as a bridge, and its
+related-work section has to introduce each side to the readers of the other.
+
+\paragraph*{2. Evaluate like the body-composition literature does}
+The validation studies that the set cites most~\cite{Heymsfield2018,Majmudar2022,
+Graybeal2022} judge image-based estimates against criterion methods (DXA, the
+four-compartment model) with agreement statistics; the Bland--Altman paper is one
+of the roots found by the spectroscopy. A ranking model has no absolute target,
+but its predicted order can be checked against criterion measurements taken
+across a preparation, and its errors should be reported in the same agreement
+terms so that this community can read them.
+
+\paragraph*{3. Physique athletes are the untested population}
+The smartphone studies use general or clinical adults; only Graybeal et
+al.~\cite{Graybeal2020} measured bodybuilders, and with laboratory devices. Whether
+image-based estimates hold for very lean, muscular and, in the last week,
+dehydrated athletes is an open question that the project can answer as a side
+result. The \emph{peak week} theme is a motor theme of the thematic map: the
+manipulation of water and carbohydrate before a contest changes how an athlete
+looks without changing fat mass, so the data collection should record where each
+photograph falls relative to peak week.
+
+\paragraph*{4. The closest methods come from disease severity and age}
+The ranking front is built on age estimation (ordinal regression~\cite{Niu2016,
+Chen2017,Diaz2019}) and on medical-imaging severity, where Siamese networks compare
+two images of the same patient over time~\cite{Li2020}. That last setting, change
+between two images of the same subject with no absolute label, is the project's
+setting; order learning~\cite{Lee2022} is the most recent formulation. These are
+the method papers to reproduce first.
+
+\paragraph*{5. Domain knowledge for the labels}
+The physique-sport core (Helms et al.~\cite{Helms2014}, Mitchell et
+al.~\cite{Mitchell2017,Mitchell2018}, Fagerberg~\cite{Fagerberg2018}, Chappell et
+al.~\cite{Chappell2018} and the case studies) describes how body composition,
+energy availability and appearance change over a preparation. It supports the
+assumption behind pairwise labels, that within one athlete a later photograph of
+a preparation is usually closer to contest shape, and it names the exceptions
+(peak week, recovery after the contest) that the labelling must handle.
+
+\paragraph*{6. Where the work would be read, and by whom}
+The body-composition imaging work appears in npj Digital Medicine, the clinical
+nutrition journals and Nutrients, and the most connected author groups (Tinsley,
+Heymsfield, Graybeal, Schoenfeld) already measure athletes with smartphone
+imaging. A bridging paper fits these venues better than a computer-vision
+conference, where the application would be marginal, and these groups are its
+first readers.
+
+\paragraph*{7. Lessons for the bibliometric method}
+Keywords Plus are unusable for topic mapping in this set (MeSH check tags), a
+thesaurus changes the themes found, and reference strings need cleaning before
+co-citation counts can be trusted. A later update of the search should keep the
+thesaurus and apply Biblioshiny's reference matching before the intellectual
+structure is recomputed.
+
+% ===============================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+All maps, built from different data (keywords, references, authors), agree on the
+three communities found in the previous phase, which makes the structure robust
+to the choice of method. They add what the counts could not show: body composition
+is the basic theme that connects the other two; the image-based measurement of
+the body has moved \emph{into} body-composition research, so the project's
+measurement side has a recent, well-validated literature to build on; and the
+ranking methods are a niche whose papers are cited but not read together with the
+rest. The gap the project addresses is therefore not a lack of methods or of
+measurements, but the absence of work that combines physique athletes, consumer
+photographs and comparison-based learning.
+
+The results have limits. The corpus is small (182 papers), so several clusters
+rest on two to five keywords and small changes in settings move them (in
+particular the niche themes of the thematic map). Author keywords are missing for
+29 papers (16\%), including a fifth of the conference papers, which
+under-represents computer vision in all co-word maps. Cited references in Scopus come in several spellings
+(the Bland--Altman paper appears in three forms, cited sources in at least two),
+so co-citation counts are lower bounds; Biblioshiny's reference matching could
+merge them but was not applied, to keep the original records. The thesaurus is a
+choice of the author; Table~\ref{tab:thesaurus} documents it so that it can be
+changed and the analysis re-run.
+
+% ===============================================================
+\section{Conclusions}
+\label{sec:conclusions}
+Bibliometrix and Biblioshiny turned the 182 papers of the quantitative phase into
+a map of the field. RQ1: the field has three themes, a motor theme of physique
+sport, a basic theme of body composition that now includes image-based
+measurement, and niche ranking and Siamese methods; they converge over time
+towards body composition measured from images. RQ2: each theme rests on its own
+references and lineages (bodybuilding case studies and reviews, digital
+anthropometry, ordinal regression), and they do not cite each other, except for a
+single study of bodybuilders' body composition. RQ3: research is done by a few US
+body-composition and sport-science groups and by small, isolated computer-vision
+groups. RQ4: the full-text phase will start from the 27 documents of
+Table~\ref{tab:reading}, chosen because several analyses point to them, and from
+the 12 core sources of Bradford's zone 1. Section~\ref{sec:takeaways} turns these
+answers into decisions for the project: frame it as a bridge, evaluate it with
+agreement statistics against criterion methods, test it on lean athletes with
+peak week recorded, and start from the Siamese severity and order-learning
+methods.
+
+\section*{Data Availability}
+Every number and figure of this paper is produced by the scripts of the repository below (R pipeline \texttt{mapping/R}, figures \texttt{mapping/python/make\_figures.py}); the findings are summarised at \url{https://eduardkecskemeti.github.io/weeks-out-litsearch/}.
+
+Queries, screening decisions, thesaurus, R script and aggregate tables:
+\url{https://github.com/EduardKecskemeti/weeks-out-litsearch}.
+
+% References generated with BibTeX (IEEEtran.bst) from refs.bib
+% Generated by IEEEtran.bst, version: 1.12 (2007/01/11)
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@samestyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
+\providecommand{\BIBentryALTinterwordstretchfactor}{4}
+\providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand{\BIBforeignlanguage}[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+\providecommand{\BIBdecl}{\relax}
+\BIBdecl
+
+\bibitem{Zupic2015}
+I.~Zupic and T.~{\v{C}}ater, ``Bibliometric methods in management and
+  organization,'' \emph{Organizational Research Methods}, vol.~18, no.~3, pp.
+  429--472, 2015.
+
+\bibitem{Callon1991}
+M.~Callon, J.~P. Courtial, and F.~Laville, ``Co-word analysis as a tool for
+  describing the network of interactions between basic and technological
+  research: The case of polymer chemistry,'' \emph{Scientometrics}, vol.~22,
+  no.~1, pp. 155--205, 1991.
+
+\bibitem{Small1973}
+H.~Small, ``Co-citation in the scientific literature: A new measure of the
+  relationship between two documents,'' \emph{Journal of the American Society
+  for Information Science}, vol.~24, no.~4, pp. 265--269, 1973.
+
+\bibitem{Garfield2004}
+E.~Garfield, ``Historiographic mapping of knowledge domains literature,''
+  \emph{Journal of Information Science}, vol.~30, no.~2, pp. 119--145, 2004.
+
+\bibitem{Kessler1963}
+M.~M. Kessler, ``Bibliographic coupling between scientific papers,''
+  \emph{American Documentation}, vol.~14, no.~1, pp. 10--25, 1963.
+
+\bibitem{Aria2017}
+M.~Aria and C.~Cuccurullo, ``bibliometrix: An {R}-tool for comprehensive
+  science mapping analysis,'' \emph{Journal of Informetrics}, vol.~11, no.~4,
+  pp. 959--975, 2017.
+
+\bibitem{Pons2006}
+P.~Pons and M.~Latapy, ``Computing communities in large networks using random
+  walks,'' \emph{Journal of Graph Algorithms and Applications}, vol.~10, no.~2,
+  pp. 191--218, 2006.
+
+\bibitem{Blondel2008}
+V.~D. Blondel, J.-L. Guillaume, R.~Lambiotte, and E.~Lefebvre, ``Fast unfolding
+  of communities in large networks,'' \emph{Journal of Statistical Mechanics:
+  Theory and Experiment}, vol. 2008, no.~10, p. P10008, 2008.
+
+\bibitem{vanEck2009}
+N.~J. van Eck and L.~Waltman, ``How to normalize cooccurrence data? an analysis
+  of some well-known similarity measures,'' \emph{Journal of the American
+  Society for Information Science and Technology}, vol.~60, no.~8, pp.
+  1635--1651, 2009.
+
+\bibitem{Bradford1934}
+S.~C. Bradford, ``Sources of information on specific subjects,''
+  \emph{Engineering}, vol. 137, pp. 85--86, 1934.
+
+\bibitem{Lotka1926}
+A.~J. Lotka, ``The frequency distribution of scientific productivity,''
+  \emph{Journal of the Washington Academy of Sciences}, vol.~16, no.~12, pp.
+  317--323, 1926.
+
+\bibitem{Marx2014}
+W.~Marx, L.~Bornmann, A.~Barth, and L.~Leydesdorff, ``Detecting the historical
+  roots of research fields by reference publication year spectroscopy
+  ({RPYS}),'' \emph{Journal of the Association for Information Science and
+  Technology}, vol.~65, no.~4, pp. 751--764, 2014.
+
+\bibitem{Cobo2011}
+M.~J. Cobo, A.~G. L{\'o}pez-Herrera, E.~Herrera-Viedma, and F.~Herrera, ``An
+  approach for detecting, quantifying, and visualizing the evolution of a
+  research field: A practical application to the fuzzy sets theory field,''
+  \emph{Journal of Informetrics}, vol.~5, no.~1, pp. 146--166, 2011.
+
+\bibitem{Niu2016}
+Z.~Niu, M.~Zhou, L.~Wang, X.~Gao, and G.~Hua, ``{Ordinal Regression with
+  Multiple Output CNN for Age Estimation},'' in \emph{Proceedings of the IEEE
+  Conference on Computer Vision and Pattern Recognition (CVPR)}, 2016, pp.
+  4920--4928.
+
+\bibitem{Mitchell2018}
+L.~Mitchell, G.~Slater, D.~Hackett, N.~Johnson, and H.~O'Connor,
+  ``Physiological implications of preparing for a natural male bodybuilding
+  competition,'' \emph{European Journal of Sport Science}, vol.~18, no.~5,
+  2018.
+
+\bibitem{Majmudar2022}
+M.~D. Majmudar \emph{et~al.}, ``Smartphone camera based assessment of
+  adiposity: a validation study,'' \emph{npj Digital Medicine}, vol.~5, no.~1,
+  2022.
+
+\bibitem{Heymsfield2018}
+S.~B. Heymsfield, B.~Bourgeois, B.~K. Ng, M.~J. Sommer, X.~Li, and J.~A.
+  Shepherd, ``Digital anthropometry: a critical review,'' \emph{European
+  Journal of Clinical Nutrition}, vol.~72, no.~5, 2018.
+
+\bibitem{Chappell2018}
+A.~Chappell, T.~Simper, and M.~Barker, ``Nutritional strategies of high level
+  natural bodybuilders during competition preparation,'' \emph{Journal of the
+  International Society of Sports Nutrition}, vol.~15, no.~1, 2018.
+
+\bibitem{Mitchell2017}
+L.~Mitchell, D.~Hackett, J.~Gifford, F.~Estermann, and H.~O'Connor, ``Do
+  bodybuilders use evidence-based nutrition strategies to manipulate
+  physique?'' \emph{Sports}, vol.~5, no.~4, 2017.
+
+\bibitem{Chen2017}
+S.~Chen, C.~Zhang, M.~Dong, J.~Le, and M.~Rao, ``Using ranking-{CNN} for age
+  estimation,'' in \emph{Proceedings of the {IEEE} Conference on Computer
+  Vision and Pattern Recognition ({CVPR})}, 2017.
+
+\bibitem{Schoenfeld2020}
+B.~J. Schoenfeld \emph{et~al.}, ``Alterations in body composition, resting
+  metabolic rate, muscular strength, and eating behavior in response to natural
+  bodybuilding competition preparation: a case study,'' \emph{Journal of
+  Strength and Conditioning Research}, vol.~34, no.~11, 2020.
+
+\bibitem{Pardue2017}
+A.~Pardue, E.~T. Trexler, and L.~K. Sprod, ``Case study: unfavorable but
+  transient physiological changes during contest preparation in a drug-free
+  male bodybuilder,'' \emph{International Journal of Sport Nutrition and
+  Exercise Metabolism}, vol.~27, no.~6, 2017.
+
+\bibitem{Halliday2016}
+T.~M. Halliday, J.~P. Loenneke, and B.~M. Davy, ``Dietary intake, body
+  composition, and menstrual cycle changes during competition preparation and
+  recovery in a drug-free figure competitor: a case study,'' \emph{Nutrients},
+  vol.~8, no.~11, 2016.
+
+\bibitem{Affuso2018}
+O.~Affuso \emph{et~al.}, ``A method for measuring human body composition using
+  digital images,'' \emph{PLOS ONE}, vol.~13, no.~11, 2018.
+
+\bibitem{Farina2016}
+G.~L. Farina, F.~Spataro, A.~De~Lorenzo, and H.~Lukaski, ``A smartphone
+  application for personal assessments of body composition and phenotyping,''
+  \emph{Sensors}, vol.~16, no.~12, 2016.
+
+\bibitem{Fagerberg2018}
+P.~Fagerberg, ``Negative consequences of low energy availability in natural
+  male bodybuilding: A review,'' \emph{International Journal of Sport Nutrition
+  and Exercise Metabolism}, vol.~28, no.~4, pp. 385--402, 2018.
+
+\bibitem{Helms2014}
+E.~R. Helms, A.~A. Aragon, and P.~J. Fitschen, ``Evidence-based recommendations
+  for natural bodybuilding contest preparation: Nutrition and
+  supplementation,'' \emph{Journal of the International Society of Sports
+  Nutrition}, vol.~11, no.~1, p.~20, 2014.
+
+\bibitem{Hackett2013}
+D.~A. Hackett, N.~A. Johnson, and C.-M. Chow, ``Training practices and
+  ergogenic aids used by male bodybuilders,'' \emph{Journal of Strength and
+  Conditioning Research}, vol.~27, no.~6, pp. 1609--1617, 2013.
+
+\bibitem{Le2008}
+S.~L{\^e}, J.~Josse, and F.~Husson, ``{FactoMineR}: An {R} package for
+  multivariate analysis,'' \emph{Journal of Statistical Software}, vol.~25,
+  no.~1, pp. 1--18, 2008.
+
+\bibitem{Tian2020}
+I.~Y. Tian \emph{et~al.}, ``Predicting {3D} body shape and body composition
+  from conventional {2D} photography,'' \emph{Medical Physics}, vol.~47,
+  no.~12, 2020.
+
+\bibitem{Nana2022}
+A.~Nana, J.~Staynor, S.~Arlai, A.~El-Sallam, N.~Dhungel, and M.~Smith,
+  ``Agreement of anthropometric and body composition measures predicted from
+  {2D} smartphone images and body impedance scales with criterion methods,''
+  \emph{Obesity Research and Clinical Practice}, vol.~16, no.~1, 2022.
+
+\bibitem{Graybeal2022}
+A.~J. Graybeal, C.~F. Brandner, and G.~M. Tinsley, ``Visual body composition
+  assessment methods: a 4-compartment model comparison of smartphone-based
+  artificial intelligence for body composition estimation in healthy adults,''
+  \emph{Clinical Nutrition}, vol.~41, no.~11, 2022.
+
+\bibitem{Graybeal2023}
+------, ``Evaluation of automated anthropometrics produced by smartphone-based
+  machine learning: a comparison with traditional anthropometric assessments,''
+  \emph{British Journal of Nutrition}, vol. 130, no.~6, 2023.
+
+\bibitem{McCarthy2023}
+C.~Mccarthy \emph{et~al.}, ``Smartphone prediction of skeletal muscle mass:
+  model development and validation in adults,'' \emph{American Journal of
+  Clinical Nutrition}, vol. 117, no.~4, 2023.
+
+\bibitem{Diaz2019}
+R.~Diaz and A.~Marathe, ``Soft labels for ordinal regression,'' in
+  \emph{Proceedings of the {IEEE} Conference on Computer Vision and Pattern
+  Recognition ({CVPR})}, 2019.
+
+\bibitem{Dibra2016}
+E.~Dibra, H.~Jain, C.~Oztireli, R.~Ziegler, and M.~Gross, ``{HS-Nets}:
+  estimating human body shape from silhouettes with convolutional neural
+  networks,'' in \emph{Proceedings of the 4th International Conference on {3D}
+  Vision ({3DV})}, 2016.
+
+\bibitem{Varol2018}
+G.~Varol \emph{et~al.}, ``{BodyNet}: Volumetric inference of {3D} human body
+  shapes,'' in \emph{Computer Vision -- ECCV 2018, Lecture Notes in Computer
+  Science}, vol. 11211, 2018.
+
+\bibitem{Graybeal2020}
+A.~J. Graybeal, M.~L. Moore, M.~R. Cruz, and G.~M. Tinsley, ``Body composition
+  assessment in male and female bodybuilders: a 4-compartment model comparison
+  of dual-energy {X}-ray absorptiometry and impedance-based devices,''
+  \emph{Journal of Strength and Conditioning Research}, vol.~34, no.~6, 2020.
+
+\bibitem{Mocini2023}
+E.~Mocini \emph{et~al.}, ``Digital anthropometry: a systematic review on
+  precision, reliability and accuracy of most popular existing technologies,''
+  \emph{Nutrients}, vol.~15, no.~2, 2023.
+
+\bibitem{Porterfield2024}
+F.~Porterfield, V.~Shapoval, J.~Langlet, H.~Samouda, and F.~C. Stanford,
+  ``Digital biometry as an obesity diagnosis tool: a review of current
+  applications and future directions,'' \emph{Life}, vol.~14, no.~8, 2024.
+
+\bibitem{Mohammedkhan2025}
+H.~Mohammedkhan, H.~Fleuren, {\c{C}}.~G{\"u}ven, and E.~Postma, ``Inferring
+  body measurements from {2D} images: a comprehensive review,'' \emph{Journal
+  of Imaging}, vol.~11, no.~6, 2025.
+
+\bibitem{Klarqvist2022}
+M.~D.~R. Klarqvist \emph{et~al.}, ``Silhouette images enable estimation of body
+  fat distribution and associated cardiometabolic risk,'' \emph{npj Digital
+  Medicine}, vol.~5, no.~1, 2022.
+
+\bibitem{Li2020}
+M.~Li \emph{et~al.}, ``{Siamese neural networks for continuous disease severity
+  evaluation and change detection in medical imaging},'' \emph{npj Digital
+  Medicine}, vol.~3, no.~1, p.~48, 2020.
+
+\bibitem{Lee2022}
+S.-H. Lee, N.-H. Shin, and C.-S. Kim, ``{Geometric Order Learning for Rank
+  Estimation},'' in \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, vol.~35, 2022.
+
+\end{thebibliography}
+
+\end{document}
