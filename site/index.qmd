@@ -33,6 +33,18 @@ reproduced.
 :::
 :::
 
+## Graphical abstract
+
+![Graphical abstract ([PDF](assets/graphical_abstract.pdf))](assets/graphical_abstract.png){width=100%}
+
+**Highlights**
+
+- Science mapping of 182 Scopus papers on photo-based body composition and physique
+- Body composition is the central theme and now includes computer vision methods
+- Physique-sport, body-composition and vision lineages never cite each other
+- All 29 most co-cited references are sport science; vision papers are not co-cited
+- Ranking and Siamese methods remain a niche theme, developed in medical imaging
+
 ## Main findings
 
 1. **Three communities share keywords but not references or people.** Every map, built
@@ -46,7 +58,7 @@ reproduced.
 3. **Bodybuilding is the motor theme; ranking and Siamese methods are a niche.** The
    project's methods are developed in medical imaging and age estimation, cited but not
    read together with the rest.
-4. **The intellectual base is sport science.** All 30 most co-cited references are
+4. **The intellectual base is sport science.** All 29 references of the co-citation network are
    physique-sport papers; the image-recognition networks (VGG, ResNet) are cited often but
    never together.
 5. **One paper links the two sides of the project**: a 2020 study of body-composition

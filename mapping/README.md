@@ -30,8 +30,9 @@ cd site && quarto render                                            # website ->
 | 6 | Social structure and bibliographic coupling | `R/04_social.R`, `R/05_coupling.R` | [docs/07_social_coupling.md](docs/07_social_coupling.md) |
 | 7 | PRISMA 2020 flow diagram | `R/06_prisma.R` | [docs/08_prisma.md](docs/08_prisma.md) |
 | 8 | Figures (TikZ/pgfplots) and paper | `python/make_figures.py`, `build_figures.sh` | [docs/09_figures_paper.md](docs/09_figures_paper.md) |
+| 9 | Recompute the 153 numbers quoted in the paper and compare | `R/07_paper_numbers.R` | [docs/10_paper_numbers.md](docs/10_paper_numbers.md) |
 
-`R/run_all.R` runs steps 2–7 (about 30 s).
+`R/run_all.R` runs steps 2–7 and 9 (about 1 min).
 
 ## What is in the repository and what is not
 
@@ -46,9 +47,11 @@ cd site && quarto render                                            # website ->
 
 ## Verified
 
-Before publishing, the whole chain was run in a clean copy of the repository with
-environments built from `environment.yml` and `requirements.txt`, starting from the raw
-Scopus export: every table in `results/mapping/` was byte-identical to the reference run,
-and every figure file identical to the committed one. The GitHub Actions workflow re-checks
+Before publishing, the whole chain was run from a fresh `git clone` of this repository,
+with environments built from `environment.yml` and `requirements.txt`, starting from the
+raw Scopus export: every table in `results/mapping/` and every figure file (TikZ, PDF, SVG)
+was byte-identical to the committed one, the website rebuilt from the clone had the same
+text as the published site, and all 153 numbers quoted in the paper matched the data
+(`results/mapping/paper_numbers.csv`). The GitHub Actions workflow re-checks
 on each push that `make_figures.py` reproduces the committed figure code from the committed
 tables.

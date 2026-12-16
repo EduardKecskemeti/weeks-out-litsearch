@@ -33,7 +33,7 @@ python mapping/python/prepare_input.py licensed/scopus_export.csv
 ## 3. Analyses, figures, site
 
 ```bash
-Rscript mapping/R/run_all.R            # checks the input, writes results/mapping/*.csv (about 30 s)
+Rscript mapping/R/run_all.R            # checks the input, writes results/mapping/*.csv, checks the paper's numbers (about 1 min)
 python mapping/python/make_figures.py  # TikZ/pgfplots code of the 13 figures
 bash mapping/build_figures.sh          # PDF and SVG of each figure
 cd site && quarto render               # this website (site/_site)
@@ -50,6 +50,7 @@ cd site && quarto render               # this website (site/_site)
 | Social structure, coupling | `mapping/R/04_social.R`, `05_coupling.R` | [07_social_coupling.md](https://github.com/EduardKecskemeti/weeks-out-litsearch/blob/main/mapping/docs/07_social_coupling.md) |
 | PRISMA flow | `mapping/R/06_prisma.R` | [08_prisma.md](https://github.com/EduardKecskemeti/weeks-out-litsearch/blob/main/mapping/docs/08_prisma.md) |
 | Figures and paper | `mapping/python/make_figures.py`, `mapping/build_figures.sh` | [09_figures_paper.md](https://github.com/EduardKecskemeti/weeks-out-litsearch/blob/main/mapping/docs/09_figures_paper.md) |
+| Numbers of the paper | `mapping/R/07_paper_numbers.R` | [10_paper_numbers.md](https://github.com/EduardKecskemeti/weeks-out-litsearch/blob/main/mapping/docs/10_paper_numbers.md) |
 
 Without Scopus access, the website can still be rendered from the committed aggregate
 tables in `results/mapping/` (Quarto `freeze` keeps the computed pages).
@@ -58,5 +59,6 @@ tables in `results/mapping/` (Quarto `freeze` keeps the computed pages).
 
 ```{r}
 #| class-output: small
-cat(readLines("../results/mapping/sessionInfo.txt")[c(1:3, 17:19)], sep = "\n")
+si <- readLines("../results/mapping/sessionInfo.txt"); i <- grep("other attached", si)
+cat(si[c(1:3, i, i + 1)], sep = "\n")
 ```

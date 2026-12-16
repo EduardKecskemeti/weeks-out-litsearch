@@ -9,3 +9,6 @@ site/_site/
 site/assets/
 mapping/figures/*-sa.aux
 mapping/figures/*-sa.log
+*.aux
+*.log
+*.out

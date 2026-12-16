@@ -1,0 +1,154 @@
+"section","claim","paper","recomputed","ok"
+"II","papers","182","182",TRUE
+"II","articles","106","106",TRUE
+"II","conference papers","62","62",TRUE
+"II","reviews","11","11",TRUE
+"II","book chapters","3","3",TRUE
+"II","cited references","6680","6680",TRUE
+"II","DOI missing (%)","4.4","4.4",TRUE
+"II","Keywords Plus missing (%)","11","11",TRUE
+"II","author keywords missing (%)","15.9","15.9",TRUE
+"II","corresponding author missing (%)","20.9","20.9",TRUE
+"II","thesaurus rules","14","14",TRUE
+"II","stop words","2","2",TRUE
+"II","authors (by name)","781","781",TRUE
+"II","international co-authorship (%)","23.6","23.6",TRUE
+"II","Keywords Plus 'HUMAN' papers","75","75",TRUE
+"II","Keywords Plus 'ADULT' papers","56","56",TRUE
+"II","median references, reviews","61","61",TRUE
+"II","median references, articles","37","37",TRUE
+"II","median references, conference papers","23","23",TRUE
+"III.A","sources","111","111",TRUE
+"III.A","annual growth (%)","15.8","15.8",TRUE
+"III.A","mean document age","4.3","4.3",TRUE
+"III.A","papers 2016","8","8",TRUE
+"III.A","papers 2025","30","30",TRUE
+"III.A","papers since 2022","106","106",TRUE
+"III.A","share since 2022 (%)","58","58",TRUE
+"III.A","mean citations 2016","121","121",TRUE
+"III.A","mean citations 2020","54","54",TRUE
+"III.A","mean citations 2021","12","12",TRUE
+"III.A","mean citations 2025","4","4",TRUE
+"III.A","max citations (Niu 2016)","691","691",TRUE
+"III.A","Bradford zone 1 sources","12","12",TRUE
+"III.A","Bradford zone 2 sources","39","39",TRUE
+"III.A","Bradford zone 3 sources","60","60",TRUE
+"III.A","Bradford zone 1 papers","63","63",TRUE
+"III.A","Bradford zone 1 share (%)","35","35",TRUE
+"III.B","authors with one paper","677","677",TRUE
+"III.B","share with one paper (%)","86.7","86.7",TRUE
+"III.B","Lotka beta","2.6","2.6",TRUE
+"III.B","Lotka R2","0.94","0.94",TRUE
+"III.B","local citations","395","395",TRUE
+"III.B","papers cited locally","81","81",TRUE
+"III.B","local citations HEYMSFIELD SB","60","60",TRUE
+"III.B","local citations TINSLEY GM","52","52",TRUE
+"III.B","local citations GRAYBEAL AJ","44","44",TRUE
+"III.B","local citations TREXLER ET","42","42",TRUE
+"III.B","local citations HACKETT D","31","31",TRUE
+"III.B","local citations MITCHELL L","31","31",TRUE
+"III.B","local citations SCHOENFELD BJ","30","30",TRUE
+"III.B","local citations SHEPHERD JA","30","30",TRUE
+"III.C","LCS MITCHELL L, 2018","18","18",TRUE
+"III.C","GCS MITCHELL L, 2018","52","52",TRUE
+"III.C","LCS MAJMUDAR MD, 2022","17","17",TRUE
+"III.C","GCS MAJMUDAR MD, 2022","66","66",TRUE
+"III.C","LCS NIU Z, 2016","16","16",TRUE
+"III.C","GCS NIU Z, 2016","691","691",TRUE
+"III.C","LCS HEYMSFIELD SB, 2018","16","16",TRUE
+"III.C","GCS HEYMSFIELD SB, 2018","130","130",TRUE
+"III.C","LCS CHAPPELL AJ, 2018","14","14",TRUE
+"III.C","GCS CHAPPELL AJ, 2018","71","71",TRUE
+"III.C","LCS MITCHELL L, 2017","13","13",TRUE
+"III.C","GCS MITCHELL L, 2017","59","59",TRUE
+"III.C","LCS CHEN S, 2017","13","13",TRUE
+"III.C","GCS CHEN S, 2017","235","235",TRUE
+"III.C","LCS SCHOENFELD BJ, 2020","12","12",TRUE
+"III.C","GCS SCHOENFELD BJ, 2020","44","44",TRUE
+"III.C","LCS PARDUE A, 2017","12","12",TRUE
+"III.C","GCS PARDUE A, 2017","46","46",TRUE
+"III.C","LCS HALLIDAY TM, 2016","12","12",TRUE
+"III.C","GCS HALLIDAY TM, 2016","38","38",TRUE
+"III.C","LCS AFFUSO O, 2018","10","10",TRUE
+"III.C","GCS AFFUSO O, 2018","27","27",TRUE
+"III.C","LCS FARINA GL, 2016","9","9",TRUE
+"III.C","GCS FARINA GL, 2016","33","33",TRUE
+"III.C","distinct cited references","6637","6637",TRUE
+"III.C","Mitchell 2018 cited by","15","15",TRUE
+"III.C","Fagerberg 2018 cited by","10","10",TRUE
+"III.C","Helms 2014 cited by","10","10",TRUE
+"III.C","Hackett 2013 cited by","9","9",TRUE
+"III.C","VGG cited by","9","9",TRUE
+"III.C","ResNet cited by","7","7",TRUE
+"III.D","median year resistance training","2018","2018",TRUE
+"III.D","median year diet","2019","2019",TRUE
+"III.D","median year nutrition","2019","2019",TRUE
+"III.D","median year contest preparation","2020","2020",TRUE
+"III.D","median year physique","2020","2020",TRUE
+"III.D","median year fat loss","2020","2020",TRUE
+"III.D","median year convolutional neural network","2021","2021",TRUE
+"III.D","median year deep learning","2022","2022",TRUE
+"III.D","median year learning to rank","2022","2022",TRUE
+"III.D","median year computer vision","2023","2023",TRUE
+"III.D","median year anthropometry","2023","2023",TRUE
+"III.D","median year digital anthropometry","2023","2023",TRUE
+"III.D","median year obesity","2023","2023",TRUE
+"III.D","median year smartphone","2024","2024",TRUE
+"III.D","median year body fat","2024","2024",TRUE
+"III.D","median year siamese network","2025","2025",TRUE
+"III.E","themes","12","12",TRUE
+"III.E","modularity","0.65","0.65",TRUE
+"III.E","body composition occurrences","140","140",TRUE
+"III.E","body composition keywords","16","16",TRUE
+"III.E","bodybuilding keywords","12","12",TRUE
+"III.E","motor themes in quadrant","3","3",TRUE
+"III.E","basic themes in quadrant","3","3",TRUE
+"III.E","niche themes in quadrant","3","3",TRUE
+"III.E","emerging themes in quadrant","3","3",TRUE
+"III.E","papers 2016-2020","58","58",TRUE
+"III.E","papers 2021-2022","40","40",TRUE
+"III.E","papers 2023-2025","84","84",TRUE
+"III.E","body composition occurrences 2023-2025","70","70",TRUE
+"III.E","inclusion neural networks -> body composition","0.5","0.5",TRUE
+"III.E","inclusion body composition P2 -> P3","0.75","0.75",TRUE
+"III.E","inclusion bodybuilding P2 -> DXA P3","0.5","0.5",TRUE
+"III.E","MCA terms","30","30",TRUE
+"III.E","MCA cluster sizes 9/12/9","9129","9129",TRUE
+"III.E","MCA dim 1 (%)","42","42",TRUE
+"III.E","MCA dim 2 (%)","28.6","28.6",TRUE
+"III.F","co-citation nodes (30 minus 1 isolate)","29","29",TRUE
+"III.F","co-citation links","290","290",TRUE
+"III.F","co-citation clusters","2","2",TRUE
+"III.F","VGG rank by citations","2","2",TRUE
+"III.F","ResNet rank by citations","5","5",TRUE
+"III.F","VGG/ResNet in co-citation network","0","0",TRUE
+"III.F","TPAMI citations","51","51",TRUE
+"III.F","historiograph papers (25 + 1)","26","26",TRUE
+"III.F","historiograph links","43","43",TRUE
+"III.F","lineages","4","4",TRUE
+"III.F","links between lineages","0","0",TRUE
+"III.G","authors in largest component","257","257",TRUE
+"III.G","largest component (%)","32.9","32.9",TRUE
+"III.G","authors of the largest paper","51","51",TRUE
+"III.G","largest component without it","188","188",TRUE
+"III.G","authors without it","737","737",TRUE
+"III.G","collaboration groups","7","7",TRUE
+"III.G","papers with corresponding-author country","147","147",TRUE
+"III.G","USA papers","48","48",TRUE
+"III.G","USA single-country","40","40",TRUE
+"III.G","Korea papers (all SCP)","12","12",TRUE
+"III.G","Japan papers (all SCP)","4","4",TRUE
+"III.G","USA-China","6","6",TRUE
+"III.G","USA-Italy","5","5",TRUE
+"III.G","USA-UK","4","4",TRUE
+"III.G","USA-Spain","4","4",TRUE
+"III.G","USA-New Zealand","4","4",TRUE
+"III.G","UK-New Zealand","3","3",TRUE
+"III.G","Italy-Spain","3","3",TRUE
+"III.G","countries","49","49",TRUE
+"III.G","countries with a link","32","32",TRUE
+"III.H","coupled papers shown","49","49",TRUE
+"III.H","coupling fronts","8","8",TRUE
+"III.H","coupling modularity","0.61","0.61",TRUE
+"V","papers without author keywords","29","29",TRUE
+"V","conference papers without author keywords","13","13",TRUE

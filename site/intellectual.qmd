@@ -15,10 +15,10 @@ kt(head(rt("cited_references_top"), 12), col.names = c("Cited reference (bibliom
    caption = "Most cited references")
 ```
 
-The 30 most co-cited references are all physique-sport papers (contest-preparation
+The 29 references of the co-citation network (30 requested, one isolated reference removed) are all physique-sport papers (contest-preparation
 physiology and case studies; dietary intake). Computer-vision references are cited often
 but not together: VGG is the second most cited reference (9 papers) and ResNet the fifth
-(7), yet neither is among the 30 most co-cited.
+(7), yet neither is in the co-citation network.
 
 ```{r}
 s <- rt("cocit_sources_clusters")

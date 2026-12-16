@@ -1,0 +1,7 @@
+Highlights
+
+- Science mapping of 182 Scopus papers on photo-based body composition and physique
+- Body composition is the central theme and now includes computer vision methods
+- Physique-sport, body-composition and vision lineages never cite each other
+- All 29 most co-cited references are sport science; vision papers are not co-cited
+- Ranking and Siamese methods remain a niche theme, developed in medical imaging

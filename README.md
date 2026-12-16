@@ -3,7 +3,8 @@
 > **Science mapping (assignment 4):** scripts, environments and step-by-step docs in
 > [`mapping/`](mapping/README.md); findings on the website
 > **<https://eduardkecskemeti.github.io/weeks-out-litsearch/>**; paper in
-> [`paper/science-mapping/`](paper/science-mapping/). The rest of this README describes
+> [`paper/science-mapping/`](paper/science-mapping/); graphical abstract and highlights (assignment 5a) in
+> [`paper/graphical-abstract/`](paper/graphical-abstract/). The rest of this README describes
 > the search of assignment 2.
 
 [![reproduce](../../actions/workflows/reproduce.yml/badge.svg)](../../actions/workflows/reproduce.yml)

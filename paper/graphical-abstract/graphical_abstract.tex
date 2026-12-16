@@ -1,0 +1,121 @@
+% Graphical abstract: "How Many Weeks Out Do You Look? Science Mapping of the Literature with Bibliometrix"
+% Every number comes from results/mapping/ of github.com/EduardKecskemeti/weeks-out-litsearch.
+% All icons are drawn here in TikZ (no third-party images or logos).
+\documentclass[border=0pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc}
+\definecolor{cbBlue}{HTML}{0072B2}\definecolor{cbOrange}{HTML}{E69F00}\definecolor{cbGreen}{HTML}{009E73}
+\definecolor{cbVerm}{HTML}{D55E00}\definecolor{cbPurple}{HTML}{CC79A7}\definecolor{ink}{HTML}{1B2130}
+\definecolor{paper}{HTML}{F4F6F9}\definecolor{line}{HTML}{C9D1DC}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\color{ink},
+  panel/.style={fill=paper,draw=line,line width=0.6pt,rounded corners=6pt},
+  head/.style={fill=cbBlue,text=white,font=\sffamily\bfseries\small,rounded corners=3pt,inner xsep=8pt,inner ysep=3pt},
+  big/.style={font=\sffamily\bfseries\fontsize{22}{24}\selectfont},
+  arr/.style={-{Triangle[length=7pt,width=8pt]},line width=2.2pt,color=cbBlue!70}]
+
+% ---------------- canvas and title
+\fill[white] (0,0) rectangle (26,11);
+\fill[cbBlue] (0,9.35) rectangle (26,11);
+\node[text=white,align=center,font=\sffamily\bfseries\fontsize{17}{20}\selectfont] at (13,10.17)
+  {Photos, physique athletes and ranking from images:\\[1pt]
+   three fields that share keywords but not references};
+
+% ---------------- panel 1: methods
+\draw[panel] (0.35,1.05) rectangle (6.55,9.0);
+\node[head] at (3.45,8.68) {METHODS};
+% database icon
+\begin{scope}[shift={(1.25,7.25)}]
+  \foreach \y in {0,-0.32,-0.64}{\draw[cbBlue,fill=white,line width=1pt] (-0.45,\y) -- (-0.45,\y-0.28) arc (180:360:0.45 and 0.13) -- (0.45,\y);
+                                 \draw[cbBlue,fill=white,line width=1pt] (0,\y) ellipse (0.45 and 0.13);}
+\end{scope}
+\node[anchor=west,align=left,font=\sffamily\footnotesize] at (2.0,6.95)
+  {\textbf{Scopus}, 5 queries\\(one per research question)\\[1pt]{\bfseries\large 819} records};
+\draw[arr] (1.25,6.0) -- (1.25,5.35);
+% funnel icon
+\begin{scope}[shift={(1.25,4.75)}]
+  \draw[cbBlue,line width=1pt,fill=white] (-0.55,0.45) -- (0.55,0.45) -- (0.12,-0.1) -- (0.12,-0.5) -- (-0.12,-0.6) -- (-0.12,-0.1) -- cycle;
+\end{scope}
+\node[anchor=west,align=left,font=\sffamily\footnotesize] at (2.0,4.65)
+  {Two-stage screening\\(second stage: two reviewers)\\[1pt]{\bfseries\large 182} core papers, 2016--2025};
+\draw[arr] (1.25,3.75) -- (1.25,3.1);
+% network icon
+\begin{scope}[shift={(1.25,2.35)}]
+  \foreach \a/\b in {0/1,0/2,1/2,2/3,3/4,0/4}{\draw[cbBlue!60,line width=0.8pt] (\a*72+90:0.48) -- (\b*72+90:0.48);}
+  \foreach \i in {0,...,4}{\fill[cbBlue] (\i*72+90:0.48) circle (0.11);}
+\end{scope}
+\node[anchor=west,align=left,font=\sffamily\footnotesize] at (2.0,2.3)
+  {\textbf{bibliometrix}: thematic map,\\co-citation, historiograph,\\coupling, collaboration};
+\node[font=\sffamily\scriptsize,text=ink!70] at (3.45,1.35) {fully scripted in R, reproducible};
+
+% ---------------- panel 2: outcomes
+\draw[panel] (6.85,1.05) rectangle (19.15,9.0);
+\node[head] at (13,8.68) {WHAT THE MAPS SHOW};
+
+% outcome card helper: #1 y, #2 colour
+\newcommand{\card}[2]{\fill[white,rounded corners=5pt,draw=line] (7.15,#1-0.9) rectangle (18.85,#1+0.9);
+                      \fill[#2,rounded corners=5pt] (7.15,#1-0.9) rectangle (7.32,#1+0.9);}
+
+% 1. separate lineages
+\card{7.0}{cbVerm}
+\begin{scope}[shift={(8.25,7.0)}]
+  \draw[cbVerm,line width=1.4pt] (-0.42,0.25) circle (0.33); \draw[cbVerm,line width=1.4pt] (0.42,0.25) circle (0.33);
+  \draw[cbVerm,line width=1.4pt] (0,-0.42) circle (0.33);
+\end{scope}
+\node[anchor=west,align=left,font=\sffamily\bfseries\normalsize] at (9.15,7.32) {Fields cite only themselves};
+\node[anchor=west,align=left,font=\sffamily\footnotesize,text=ink!80] at (9.15,6.72) {4 citation lineages, 43 links, none across};
+\node[big,text=cbVerm,anchor=east] at (18.55,7.12) {0};
+\node[anchor=east,font=\sffamily\scriptsize,text=ink!75,align=right] at (18.55,6.45) {citations between lineages};
+
+% 2. body composition is the core theme
+\card{4.95}{cbOrange}
+\begin{scope}[shift={(8.25,4.95)}]
+  \draw[cbOrange,line width=1.4pt] (0,0) circle (0.55); \draw[cbOrange,line width=1.4pt] (0,0) circle (0.3);
+  \fill[cbOrange] (0,0) circle (0.11);
+\end{scope}
+\node[anchor=west,align=left,font=\sffamily\bfseries\normalsize] at (9.15,5.27) {Body composition becomes the core theme};
+\node[anchor=west,align=left,font=\sffamily\footnotesize,text=ink!80] at (9.15,4.67) {now includes computer vision, digital anthropometry};
+\node[big,text=cbOrange,anchor=east] at (18.55,5.07) {140};
+\node[anchor=east,font=\sffamily\scriptsize,text=ink!75,align=right] at (18.55,4.40) {keyword occurrences, largest of 12 themes};
+
+% 3. intellectual base is sport science
+\card{2.9}{cbGreen}
+\begin{scope}[shift={(8.25,2.9)}]
+  \foreach \d in {0.24,0.12,0}{\fill[white,draw=cbGreen,line width=1.2pt] (-0.36+\d,-0.48+\d) rectangle (0.24+\d,0.36+\d);}
+  \foreach \y in {0.18,0.02,-0.14}{\draw[cbGreen,line width=1pt] (-0.04,\y+0.24) -- (0.36,\y+0.24);}
+\end{scope}
+\node[anchor=west,align=left,font=\sffamily\bfseries\normalsize] at (9.15,3.22) {Shared reference base is sport science};
+\node[anchor=west,align=left,font=\sffamily\footnotesize,text=ink!80] at (9.15,2.62) {vision papers (VGG, ResNet) are cited, never co-cited};
+\node[big,text=cbGreen,anchor=east] at (18.55,3.02) {29/29};
+\node[anchor=east,font=\sffamily\scriptsize,text=ink!75,align=right] at (18.55,2.35) {most co-cited references};
+\node[font=\sffamily\scriptsize,text=ink!70] at (13,1.35) {Ranking and Siamese methods: a niche theme, developed in medical imaging};
+
+% ---------------- panel 3: conclusion
+\draw[panel,fill=cbBlue!8,draw=cbBlue!40] (19.45,1.05) rectangle (25.65,9.0);
+\node[head] at (22.55,8.68) {SO WHAT};
+% bridge icon
+\begin{scope}[shift={(22.55,7.2)}]
+  \fill[cbBlue!25] (-1.6,-0.45) rectangle (-1.15,0.25); \fill[cbBlue!25] (1.15,-0.45) rectangle (1.6,0.25);
+  \draw[cbBlue,line width=2pt] (-1.6,0.25) -- (1.6,0.25);
+  \draw[cbBlue,line width=1.6pt] (-1.15,0.25) arc (180:0:1.15 and 0.6);
+  \foreach \x in {-0.7,-0.25,0.25,0.7}{\draw[cbBlue,line width=0.9pt] (\x,0.25) -- (\x,{0.25+0.6*sqrt(1-(\x/1.15)^2)});}
+\end{scope}
+\node[align=center,font=\sffamily\small,text width=5.6cm] at (22.55,5.3)
+  {Every piece exists:\\ photo-based body composition,\\ contest-preparation physiology,\\ learning order from image pairs.};
+\node[align=center,font=\sffamily\bfseries\small,text width=5.6cm,text=cbBlue] at (22.55,3.55)
+  {No paper joins them.\\ The project is the bridge.};
+\node[align=center,font=\sffamily\footnotesize,text width=5.6cm] at (22.55,2.2)
+  {Only {\bfseries 1} study measured\\ bodybuilders against a\\ 4-compartment criterion};
+
+% ---------------- footer
+\node[anchor=west,font=\sffamily\footnotesize] at (0.4,0.5)
+  {\textbf{E.~Kecskemeti}; Methodology of Research, West University of Timi\c{s}oara; 2026};
+\node[anchor=east,font=\sffamily\footnotesize,text=ink!75] at (25.6,0.5)
+  {Data, scripts and findings: eduardkecskemeti.github.io/weeks-out-litsearch};
+\end{tikzpicture}
+\end{document}
