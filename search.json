@@ -1,0 +1,282 @@
+[
+  {
+    "objectID": "social.html",
+    "href": "social.html",
+    "title": "Social structure and research fronts",
+    "section": "",
+    "text": "The co-authorship network is fragmented: its largest component holds 257 of 781 authors, 51 of them from one multi-centre paper. Without that paper the largest component has 188 of 737 authors.\n\n\n\nCollaboration network of the 40 most connected authors (one 51-author paper excluded; Louvain clusters)\n\n\nTwo linked US groups work on digital body composition (Tinsley, Heymsfield, Shepherd) and on bodybuilding and body-composition methods in athletes (Graybeal, Schoenfeld, Escalante, Trexler). The computer-vision and ranking groups are small and isolated."
+  },
+  {
+    "objectID": "social.html#authors",
+    "href": "social.html#authors",
+    "title": "Social structure and research fronts",
+    "section": "",
+    "text": "The co-authorship network is fragmented: its largest component holds 257 of 781 authors, 51 of them from one multi-centre paper. Without that paper the largest component has 188 of 737 authors.\n\n\n\nCollaboration network of the 40 most connected authors (one 51-author paper excluded; Louvain clusters)\n\n\nTwo linked US groups work on digital body composition (Tinsley, Heymsfield, Shepherd) and on bodybuilding and body-composition methods in athletes (Graybeal, Schoenfeld, Escalante, Trexler). The computer-vision and ranking groups are small and isolated."
+  },
+  {
+    "objectID": "social.html#countries",
+    "href": "social.html#countries",
+    "title": "Social structure and research fronts",
+    "section": "Countries",
+    "text": "Countries\n\n\n\nPapers by country of the corresponding author: single-country (SCP) and multiple-country (MCP) publications\n\n\n\n\n\nStrongest international links\n\n\nCountry\nCountry\nJoint papers\n\n\n\n\nUSA\nCHINA\n6\n\n\nUSA\nITALY\n5\n\n\nUSA\nUNITED KINGDOM\n4\n\n\nUSA\nSPAIN\n4\n\n\nUSA\nNEW ZEALAND\n4\n\n\nUNITED KINGDOM\nNEW ZEALAND\n3\n\n\nITALY\nSPAIN\n3\n\n\nUSA\nBRAZIL\n2"
+  },
+  {
+    "objectID": "social.html#bibliographic-coupling-research-fronts",
+    "href": "social.html#bibliographic-coupling-research-fronts",
+    "title": "Social structure and research fronts",
+    "section": "Bibliographic coupling: research fronts",
+    "text": "Bibliographic coupling: research fronts\n\n\n\n\nBibliographic coupling of the 60 most coupled papers (Salton’s cosine, 49 after removing isolated papers; Louvain clusters)\n\n\n\n\n\n\n49 papers in 8 fronts (modularity 0.61)\n\n\nFront\nPapers\n\n\n\n\n1\nMohammedkhan 2025, Varol 2018, Zou 2020, Lu 2021, Mocini 2023, Porterfield 2024\n\n\n2\nGraybeal 2025, Kairaitis 2025, Halliday 2016, Ruiz-Castellano 2021, Barakat 2022, Schoenfeld 2023, Nescolarde 2023, Almeida 2024, Michailidis 2025\n\n\n3\nYu 2025, Lee 2021, Lee 2022, Wang 2023\n\n\n4\nFeng 2017, Dibra 2016, Chen 2018, Dibra 2017, Jiang 2019, Diaz 2019, Zhu 2022, Pantanowitz 2021, Jin 2023, Toofanee 2023\n\n\n5\nChappell 2018, Tinsley 2019, Chappell 2019, Alwan 2019, Roberts 2020, Schoenfeld 2020, Newmire 2021, Escalante 2021, Makiel 2020, Chappell 2021, Escalante 2023, Florez 2024, Ritson 2024\n\n\n6\nMajmudar 2022, Klarqvist 2022\n\n\n7\nGraybeal 2022, Thomas 2025\n\n\n8\nShin 2022, Li 2022, Lee 2023\n\n\n\n\n\nTwo fronts are physique sport and nutrition, two body-composition imaging, three image learning. One front connects image learning to body composition: BodyNet (Varol et al., 2018) is coupled with the reviews of digital anthropometry by Mocini et al. (2023), Porterfield et al. (2024) and Mohammedkhan et al. (2025), the papers in the set that already read both literatures."
+  },
+  {
+    "objectID": "reproduce.html",
+    "href": "reproduce.html",
+    "title": "Reproduce the results",
+    "section": "",
+    "text": "Everything on this site and in the paper is rebuilt by the scripts in mapping/. Each step is described in a Markdown file in mapping/docs/."
+  },
+  {
+    "objectID": "reproduce.html#environments",
+    "href": "reproduce.html#environments",
+    "title": "Reproduce the results",
+    "section": "1. Environments",
+    "text": "1. Environments\ngit clone https://github.com/EduardKecskemeti/weeks-out-litsearch\ncd weeks-out-litsearch\nconda env create -f mapping/environment.yml   # R 4.5, bibliometrix 5.6.0, Quarto, Python\nconda activate weeks-out-mapping\nOr, for the Python part only: python3 -m venv .venv && . .venv/bin/activate && pip install -r mapping/requirements.txt. LaTeX with pgfplots is needed for the figures (TeX Live, or TinyTeX: tinytex::tlmgr_install(c(\"pgfplots\", \"standalone\"))). Both environments were created from scratch and the full pipeline run in them before publishing."
+  },
+  {
+    "objectID": "reproduce.html#data-needs-scopus-access",
+    "href": "reproduce.html#data-needs-scopus-access",
+    "title": "Reproduce the results",
+    "section": "2. Data (needs Scopus access)",
+    "text": "2. Data (needs Scopus access)\n# export the 182 records from Scopus (EID query, CSV, all information + references)\npython3 -c \"print('EID(' + ' OR '.join(open('mapping/reference/eids_final_182.txt').read().split()) + ')')\"\n# replay the OpenRefine clean-up\npython mapping/python/prepare_input.py licensed/scopus_export.csv"
+  },
+  {
+    "objectID": "reproduce.html#analyses-figures-site",
+    "href": "reproduce.html#analyses-figures-site",
+    "title": "Reproduce the results",
+    "section": "3. Analyses, figures, site",
+    "text": "3. Analyses, figures, site\nRscript mapping/R/run_all.R            # checks the input, writes results/mapping/*.csv, checks the paper's numbers (about 1 min)\npython mapping/python/make_figures.py  # TikZ/pgfplots code of the 13 figures\nbash mapping/build_figures.sh          # PDF and SVG of each figure\ncd site && quarto render               # this website (site/_site)\n\n\n\nStep\nScript\nDocumentation\n\n\n\n\nInput preparation\nmapping/python/prepare_input.py\n01_data.md\n\n\nEnvironments\nmapping/environment.yml, mapping/requirements.txt\n02_environment.md\n\n\nInput check\nmapping/R/00_check_input.R\n03_check_input.md\n\n\nPerformance\nmapping/R/01_performance.R\n04_performance.md\n\n\nConceptual structure\nmapping/R/02_conceptual.R\n05_conceptual.md\n\n\nIntellectual structure\nmapping/R/03_intellectual.R\n06_intellectual.md\n\n\nSocial structure, coupling\nmapping/R/04_social.R, 05_coupling.R\n07_social_coupling.md\n\n\nPRISMA flow\nmapping/R/06_prisma.R\n08_prisma.md\n\n\nFigures and paper\nmapping/python/make_figures.py, mapping/build_figures.sh\n09_figures_paper.md\n\n\nNumbers of the paper\nmapping/R/07_paper_numbers.R\n10_paper_numbers.md\n\n\n\nWithout Scopus access, the website can still be rendered from the committed aggregate tables in results/mapping/ (Quarto freeze keeps the computed pages)."
+  },
+  {
+    "objectID": "reproduce.html#software-of-the-reference-run",
+    "href": "reproduce.html#software-of-the-reference-run",
+    "title": "Reproduce the results",
+    "section": "Software of the reference run",
+    "text": "Software of the reference run\n\n\nR version 4.5.3 (2026-03-11)\nPlatform: x86_64-conda-linux-gnu\nRunning under: Ubuntu 24.04.5 LTS\nother attached packages:\n[1] rsvg_2.6.1         DiagrammeRsvg_0.1  DiagrammeR_1.0.12  igraph_2.3.4       bibliometrix_5.6.0"
+  },
+  {
+    "objectID": "takeaways.html",
+    "href": "takeaways.html",
+    "title": "Takeaways for the project",
+    "section": "",
+    "text": "The maps were made to guide the next phase of the project. What they change in the plan:"
+  },
+  {
+    "objectID": "takeaways.html#reading-list-for-the-full-text-phase",
+    "href": "takeaways.html#reading-list-for-the-full-text-phase",
+    "title": "Takeaways for the project",
+    "section": "Reading list for the full-text phase",
+    "text": "Reading list for the full-text phase\n\n\n\n\n\n\n\n\nGroup\nDocuments\nEvidence\n\n\n\n\nPhysique-sport preparation\nHelms 2014; Mitchell 2017, 2018; Fagerberg 2018; Chappell 2018; Halliday 2016; Pardue 2017; Schoenfeld 2020\nlocal citations, historiograph, co-citation, RPYS\n\n\nMeasuring athletes\nGraybeal 2020 (bodybuilders, four-compartment model)\nonly link between lineages\n\n\nBody composition from photographs\nHeymsfield 2018; Farina 2016; Affuso 2018; Tian 2020; Majmudar 2022; Nana 2022; Graybeal 2022, 2023; Klarqvist 2022\nlocal citations, historiograph, coupling\n\n\nBridging reviews\nMocini 2023; Porterfield 2024; Mohammedkhan 2025; Varol 2018 (BodyNet)\nbridging coupling front\n\n\nRanking and order from images\nNiu 2016; Chen 2017; Diaz 2019; Li 2020 (Siamese, disease severity); Lee 2022 (order learning)\nlocal citations, historiograph, niche theme\n\n\n\nFull references are in the paper."
+  },
+  {
+    "objectID": "takeaways.html#limitations",
+    "href": "takeaways.html#limitations",
+    "title": "Takeaways for the project",
+    "section": "Limitations",
+    "text": "Limitations\nThe corpus is small (182 papers), so several clusters rest on two to five keywords; author keywords are missing for 29 papers (16 %), which under-represents computer vision in the co-word maps; cited references come in several spellings, so co-citation counts are lower bounds; and the thesaurus is the author’s choice (it is published so that it can be changed)."
+  },
+  {
+    "objectID": "intellectual.html",
+    "href": "intellectual.html",
+    "title": "Intellectual structure",
+    "section": "",
+    "text": "Co-citation network of the 30 most co-cited references (association strength, Louvain clusters)\n\n\n\n\n\nMost cited references\n\n\nCited reference (bibliometrix label)\nCiting papers\n\n\n\n\nMITCHELL L. 2018-1\n10\n\n\nSIMONYAN K. 2014-1\n9\n\n\nFAGERBERG P. 2018-1\n7\n\n\nHALLIDAY T.M. 2016-1\n7\n\n\nHE K. 2016-1\n7\n\n\nSPENDLOVE J. 2015-1\n7\n\n\nHACKETT D.A. 2013-1\n6\n\n\nHELMS E.R. 2015-1\n6\n\n\nMITCHELL L. 2017-1\n6\n\n\nCHAPPELL A.J. 2018-1\n5\n\n\nHELMS E.R. 2014-1\n5\n\n\nHELMS E.R. 2014-2\n5\n\n\n\n\n\nThe 29 references of the co-citation network (30 requested, one isolated reference removed) are all physique-sport papers (contest-preparation physiology and case studies; dietary intake). Computer-vision references are cited often but not together: VGG is the second most cited reference (9 papers) and ResNet the fifth (7), yet neither is in the co-citation network.\n\n\n\nCo-citation of cited sources (abbreviations normalised)\n\n\nCluster\nCo-cited sources\n\n\n\n\n1\nam j clin nutr, eur j clin nutr, med sci sports exerc, plos one, nutrients, clin nutr, br j nutr, obesity, sci rep, lancet, j nutr, int j environ res public health, jama, nutrition\n\n\n2\nj strength cond res, int j sport nutr exerc metab, j int soc sports nutr, sports med, j appl physiol, j sports sci, sports, br j sports med, eur j appl physiol, int j sports med, eur j sport sci, j clin endocrinol metab, j sports med phys fitness, appl physiol nutr metab, front physiol, int j sports physiol perform"
+  },
+  {
+    "objectID": "intellectual.html#co-citation-of-references",
+    "href": "intellectual.html#co-citation-of-references",
+    "title": "Intellectual structure",
+    "section": "",
+    "text": "Co-citation network of the 30 most co-cited references (association strength, Louvain clusters)\n\n\n\n\n\nMost cited references\n\n\nCited reference (bibliometrix label)\nCiting papers\n\n\n\n\nMITCHELL L. 2018-1\n10\n\n\nSIMONYAN K. 2014-1\n9\n\n\nFAGERBERG P. 2018-1\n7\n\n\nHALLIDAY T.M. 2016-1\n7\n\n\nHE K. 2016-1\n7\n\n\nSPENDLOVE J. 2015-1\n7\n\n\nHACKETT D.A. 2013-1\n6\n\n\nHELMS E.R. 2015-1\n6\n\n\nMITCHELL L. 2017-1\n6\n\n\nCHAPPELL A.J. 2018-1\n5\n\n\nHELMS E.R. 2014-1\n5\n\n\nHELMS E.R. 2014-2\n5\n\n\n\n\n\nThe 29 references of the co-citation network (30 requested, one isolated reference removed) are all physique-sport papers (contest-preparation physiology and case studies; dietary intake). Computer-vision references are cited often but not together: VGG is the second most cited reference (9 papers) and ResNet the fifth (7), yet neither is in the co-citation network.\n\n\n\nCo-citation of cited sources (abbreviations normalised)\n\n\nCluster\nCo-cited sources\n\n\n\n\n1\nam j clin nutr, eur j clin nutr, med sci sports exerc, plos one, nutrients, clin nutr, br j nutr, obesity, sci rep, lancet, j nutr, int j environ res public health, jama, nutrition\n\n\n2\nj strength cond res, int j sport nutr exerc metab, j int soc sports nutr, sports med, j appl physiol, j sports sci, sports, br j sports med, eur j appl physiol, int j sports med, eur j sport sci, j clin endocrinol metab, j sports med phys fitness, appl physiol nutr metab, front physiol, int j sports physiol perform"
+  },
+  {
+    "objectID": "intellectual.html#historiograph",
+    "href": "intellectual.html#historiograph",
+    "title": "Intellectual structure",
+    "section": "Historiograph",
+    "text": "Historiograph\n\n\n\n\nCitations between the 25 most locally cited papers; arrows point from the citing to the cited paper\n\n\n\nThe collection contains 395 local citations; 81 papers are cited by at least one other paper of the set. The historiograph shows four lineages with 43 citation links and no citation between them. The only paper about physique athletes in the body-composition lineage is the 2020 comparison of body-composition methods in bodybuilders (Graybeal et al.), cited by their 2022 smartphone study."
+  },
+  {
+    "objectID": "performance.html",
+    "href": "performance.html",
+    "title": "Performance: production, sources, authors, documents",
+    "section": "",
+    "text": "Papers per year (bars) and mean Scopus citations per paper of each publication year (line)\n\n\nProduction rose from 8 papers in 2016 to 30 in 2025 (annual growth 15.8 %); 58 % of the set has appeared since 2022. Mean citations fall from 121 for 2016 papers (one CVPR paper with 691 citations) to 4 for 2025 papers."
+  },
+  {
+    "objectID": "performance.html#production-and-citations",
+    "href": "performance.html#production-and-citations",
+    "title": "Performance: production, sources, authors, documents",
+    "section": "",
+    "text": "Papers per year (bars) and mean Scopus citations per paper of each publication year (line)\n\n\nProduction rose from 8 papers in 2016 to 30 in 2025 (annual growth 15.8 %); 58 % of the set has appeared since 2022. Mean citations fall from 121 for 2016 papers (one CVPR paper with 691 citations) to 4 for 2025 papers."
+  },
+  {
+    "objectID": "performance.html#sources-bradfords-law",
+    "href": "performance.html#sources-bradfords-law",
+    "title": "Performance: production, sources, authors, documents",
+    "section": "Sources: Bradford’s law",
+    "text": "Sources: Bradford’s law\n\n\n\nSources ranked by number of papers; shading shows the three Bradford zones\n\n\n\n\n\nZone 1: the 12 core sources (63 papers, 35 %)\n\n\nRank\nSource\nPapers\n\n\n\n\n1\nLECTURE NOTES IN COMPUTER SCIENCE (INCLUDING SUBSERIES LECTURE NOTES IN ARTIFICIAL INTELLIGENCE AND LECTURE NOTES IN BIOINFORMATICS)\n12\n\n\n2\nJOURNAL OF STRENGTH AND CONDITIONING RESEARCH\n7\n\n\n3\nNUTRIENTS\n7\n\n\n4\nPROCEEDINGS OF THE IEEE COMPUTER SOCIETY CONFERENCE ON COMPUTER VISION AND PATTERN RECOGNITION\n7\n\n\n5\nIEEE ACCESS\n5\n\n\n6\nNPJ DIGITAL MEDICINE\n5\n\n\n7\nEUROPEAN JOURNAL OF CLINICAL NUTRITION\n4\n\n\n8\nIEEE TRANSACTIONS ON MULTIMEDIA\n4\n\n\n9\nADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS\n3\n\n\n10\nBRITISH JOURNAL OF NUTRITION\n3\n\n\n11\nINTERNATIONAL JOURNAL OF SPORT NUTRITION AND EXERCISE METABOLISM\n3\n\n\n12\nJOURNAL OF FUNCTIONAL MORPHOLOGY AND KINESIOLOGY\n3\n\n\n\n\n\nThe core mixes computer vision (LNCS, CVPR, IEEE TMM, NeurIPS), nutrition, sport science and digital health: no single journal is home to this topic."
+  },
+  {
+    "objectID": "performance.html#authors-lotkas-law-and-local-citations",
+    "href": "performance.html#authors-lotkas-law-and-local-citations",
+    "title": "Performance: production, sources, authors, documents",
+    "section": "Authors: Lotka’s law and local citations",
+    "text": "Authors: Lotka’s law and local citations\n\n\n\nShare of authors with a given number of papers (log-log)\n\n\n677 of 781 authors (86.7 %) have one paper; the fitted exponent is β = 2.6 (R² = 0.94), steeper than Lotka’s β = 2.\n\n\n\nMost locally cited authors (citations from the other 181 papers)\n\n\nAuthor\nLocal citations\n\n\n\n\nHEYMSFIELD SB\n60\n\n\nTINSLEY GM\n52\n\n\nGRAYBEAL AJ\n44\n\n\nTREXLER ET\n42\n\n\nHACKETT D\n31\n\n\nMITCHELL L\n31\n\n\nO’CONNOR H\n31\n\n\nSCHOENFELD BJ\n30\n\n\nSHEPHERD JA\n30\n\n\nBRANDNER CF\n24"
+  },
+  {
+    "objectID": "performance.html#documents",
+    "href": "performance.html#documents",
+    "title": "Performance: production, sources, authors, documents",
+    "section": "Documents",
+    "text": "Documents\n\n\n\nMost locally cited documents\n\n\nDocument\nYear\nLocal citations\nGlobal citations\n\n\n\n\nMITCHELL L, 2018, EUR J SPORT SCI\n2018\n18\n52\n\n\nMAJMUDAR MD, 2022, NPJ DIGIT MED\n2022\n17\n66\n\n\nNIU Z, 2016, PROC IEEE COMPUT SOC CONF COMPUT VISION PATTERN RECOGNIT\n2016\n16\n691\n\n\nHEYMSFIELD SB, 2018, EUR J CLIN NUTR\n2018\n16\n130\n\n\nCHAPPELL AJ, 2018, J INT SOC SPORTS NUTR\n2018\n14\n71\n\n\nMITCHELL L, 2017, SPORTS\n2017\n13\n59\n\n\nCHEN S, 2017, PROC - IEEE CONF COMPUT VIS PATTERN RECOGNIT, CVPR\n2017\n13\n235\n\n\nHALLIDAY TM, 2016, NUTRIENTS\n2016\n12\n38\n\n\nPARDUE A, 2017, INT J SPORT NUTR EXER METABOL\n2017\n12\n46\n\n\nSCHOENFELD BJ, 2020, J STRENGTH COND RES\n2020\n12\n44\n\n\nAFFUSO O, 2018, PLOS ONE\n2018\n10\n27\n\n\nFARINA GL, 2016, SENSORS\n2016\n9\n33\n\n\n\n\n\nLocal and global citations rank the documents differently: the most cited paper of the set (Niu et al., 2016) is third locally, while the most locally cited one (Mitchell et al., 2018, on natural bodybuilding preparation) has 52 global citations."
+  },
+  {
+    "objectID": "performance.html#historical-roots-reference-publication-year-spectroscopy",
+    "href": "performance.html#historical-roots-reference-publication-year-spectroscopy",
+    "title": "Performance: production, sources, authors, documents",
+    "section": "Historical roots: reference publication year spectroscopy",
+    "text": "Historical roots: reference publication year spectroscopy\n\n\n\n\nCited references per publication year (bars) and deviation from the 5-year median (line)\n\n\n\nPeaks: 1986 (Bland & Altman agreement statistics), 1996 (body-composition methods), 2001 (random forests, ordinal classification), 2010 (hormones of bodybuilders before a contest) and 2017–2018 (the natural-bodybuilding case studies and reviews)."
+  },
+  {
+    "objectID": "performance.html#trend-topics",
+    "href": "performance.html#trend-topics",
+    "title": "Performance: production, sources, authors, documents",
+    "section": "Trend topics",
+    "text": "Trend topics\n\n\n\nAuthor keywords in at least five papers: median year (dot) and interquartile range of years\n\n\nSport-science terms are the oldest (2018–2020), deep-learning terms follow (2021–2022), and the newest are smartphone, digital anthropometry and Siamese networks (2023–2025)."
+  },
+  {
+    "objectID": "conceptual.html",
+    "href": "conceptual.html",
+    "title": "Conceptual structure",
+    "section": "",
+    "text": "Thematic map of author keywords: walktrap clusters placed by centrality (relevance) and density (development), as rank-transformed in Biblioshiny\n\n\n\n\n\nThe 12 themes (modularity 0.65)\n\n\nTheme\nQuadrant\nOccurrences\nKeywords\n\n\n\n\nbody composition\nBasic\n140\nbody composition, anthropometry, computer vision, body fat, digital anthropometry, obesity\n\n\ndeep learning\nBasic\n66\ndeep learning, convolutional neural network, machine learning, ordinal regression, age estimation, multi-task learning\n\n\nfat-free mass\nBasic\n21\nfat-free mass, fat mass, bioelectrical impedance analysis, extracellular water\n\n\nresistance training\nEmerging or declining\n23\nfat loss, resistance training, muscle hypertrophy, muscle mass, athletes, weight loss\n\n\n3d reconstruction\nEmerging or declining\n7\n3d reconstruction, human body\n\n\n3d from single images\nEmerging or declining\n3\n3d from single images\n\n\nbodybuilding\nMotor\n64\nbodybuilding, contest preparation, diet, physique, nutrition, competition\n\n\npeak week\nMotor\n15\npeak week, protein, bikini, carbohydrate, figure, muscle thickness\n\n\nsilhouette\nMotor\n14\nsilhouette, human shape estimation, generative adversarial network, regression, synthetic dataset\n\n\nlearning to rank\nNiche\n20\nlearning to rank, computer-aided diagnosis, endoscopic image dataset, active learning, relative annotation\n\n\nsiamese network\nNiche\n15\nsiamese network, multimodal learning, alzheimer's disease, longitudinal analysis, self-supervised learning\n\n\n2d image\nNiche\n5\n2d image, agreement\n\n\n\n\n\nBodybuilding is the motor theme. Body composition is the largest basic theme, and it contains computer vision and digital anthropometry: image-based measurement has become part of body-composition research. The ranking and Siamese methods the project needs are niche themes developed in medical imaging."
+  },
+  {
+    "objectID": "conceptual.html#thematic-map",
+    "href": "conceptual.html#thematic-map",
+    "title": "Conceptual structure",
+    "section": "",
+    "text": "Thematic map of author keywords: walktrap clusters placed by centrality (relevance) and density (development), as rank-transformed in Biblioshiny\n\n\n\n\n\nThe 12 themes (modularity 0.65)\n\n\nTheme\nQuadrant\nOccurrences\nKeywords\n\n\n\n\nbody composition\nBasic\n140\nbody composition, anthropometry, computer vision, body fat, digital anthropometry, obesity\n\n\ndeep learning\nBasic\n66\ndeep learning, convolutional neural network, machine learning, ordinal regression, age estimation, multi-task learning\n\n\nfat-free mass\nBasic\n21\nfat-free mass, fat mass, bioelectrical impedance analysis, extracellular water\n\n\nresistance training\nEmerging or declining\n23\nfat loss, resistance training, muscle hypertrophy, muscle mass, athletes, weight loss\n\n\n3d reconstruction\nEmerging or declining\n7\n3d reconstruction, human body\n\n\n3d from single images\nEmerging or declining\n3\n3d from single images\n\n\nbodybuilding\nMotor\n64\nbodybuilding, contest preparation, diet, physique, nutrition, competition\n\n\npeak week\nMotor\n15\npeak week, protein, bikini, carbohydrate, figure, muscle thickness\n\n\nsilhouette\nMotor\n14\nsilhouette, human shape estimation, generative adversarial network, regression, synthetic dataset\n\n\nlearning to rank\nNiche\n20\nlearning to rank, computer-aided diagnosis, endoscopic image dataset, active learning, relative annotation\n\n\nsiamese network\nNiche\n15\nsiamese network, multimodal learning, alzheimer's disease, longitudinal analysis, self-supervised learning\n\n\n2d image\nNiche\n5\n2d image, agreement\n\n\n\n\n\nBodybuilding is the motor theme. Body composition is the largest basic theme, and it contains computer vision and digital anthropometry: image-based measurement has become part of body-composition research. The ranking and Siamese methods the project needs are niche themes developed in medical imaging."
+  },
+  {
+    "objectID": "conceptual.html#thematic-evolution",
+    "href": "conceptual.html#thematic-evolution",
+    "title": "Conceptual structure",
+    "section": "Thematic evolution",
+    "text": "Thematic evolution\n\n\n\nThematic evolution in three periods; band width is the inclusion index (share of shared keywords)\n\n\n\n\n\nFlows between themes\n\n\nFrom\nTo\nInclusion\nStability\n\n\n\n\nbody composition (2021-2022)\nbody composition (2023-2025)\n0.75\n0.43\n\n\nneural networks (2016-2020)\nbody composition (2021-2022)\n0.50\n0.11\n\n\nbodybuilding (2021-2022)\ndual-energy x-ray absorptiometry (2023-2025)\n0.50\n0.29\n\n\ndeep learning (2021-2022)\nlearning to rank (2023-2025)\n0.33\n0.17\n\n\nbody composition (2016-2020)\nbody composition (2021-2022)\n0.29\n0.15\n\n\nbody composition (2021-2022)\ndeep learning (2023-2025)\n0.29\n0.15\n\n\nbody composition (2016-2020)\nbodybuilding (2021-2022)\n0.25\n0.10\n\n\nbodybuilding (2016-2020)\nbodybuilding (2021-2022)\n0.25\n0.08\n\n\ndeep learning (2016-2020)\ndeep learning (2021-2022)\n0.25\n0.08\n\n\nbodybuilding (2021-2022)\nbody composition (2023-2025)\n0.25\n0.07\n\n\nbodybuilding (2021-2022)\nbodybuilding (2023-2025)\n0.25\n0.14\n\n\ndeep learning (2021-2022)\ndeep learning (2023-2025)\n0.25\n0.10\n\n\ndeep learning (2016-2020)\nbody composition (2021-2022)\n0.12\n0.06\n\n\n\n\n\nThe themes merge over time: the neural-network keywords of 2016–2020 flow into body composition (inclusion 0.50), which becomes the dominant theme of 2023–2025 (inclusion 0.75 from the previous period)."
+  },
+  {
+    "objectID": "conceptual.html#factorial-analysis",
+    "href": "conceptual.html#factorial-analysis",
+    "title": "Conceptual structure",
+    "section": "Factorial analysis",
+    "text": "Factorial analysis\n\n\n\n\nMultiple correspondence analysis of the 30 author keywords in at least four papers; colours are the three k-means clusters\n\n\n\nThe first dimension (42 % of the inertia, Benzécri-corrected) separates the physique-sport vocabulary from everything else; the second (28.6 %) separates image learning from body-composition measurement. Anthropometry, silhouette and computer vision lie between the groups: they are the bridging terms."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "The analyses were explored in Biblioshiny 5.0 (the web interface of bibliometrix) and then scripted with the bibliometrix R package 5.6.0 (Aria & Cuccurullo, 2017), which runs the same functions. Only the scripts are needed to reproduce the results; Biblioshiny was used to compare the options of each analysis.\n\n\n\n\n\n\nflowchart LR\n  A[Scopus: 5 queries&lt;br&gt;819 records] --&gt; B[Two-stage screening&lt;br&gt;182 core papers]\n  B --&gt; C[OpenRefine clean-up&lt;br&gt;replayed by prepare_input.py]\n  C --&gt; D[R pipeline&lt;br&gt;mapping/R]\n  D --&gt; E[Aggregate tables&lt;br&gt;results/mapping]\n  E --&gt; F[TikZ / pgfplots figures&lt;br&gt;make_figures.py]\n  F --&gt; G[Paper and this site]"
+  },
+  {
+    "objectID": "methods.html#tools",
+    "href": "methods.html#tools",
+    "title": "Methods",
+    "section": "",
+    "text": "The analyses were explored in Biblioshiny 5.0 (the web interface of bibliometrix) and then scripted with the bibliometrix R package 5.6.0 (Aria & Cuccurullo, 2017), which runs the same functions. Only the scripts are needed to reproduce the results; Biblioshiny was used to compare the options of each analysis.\n\n\n\n\n\n\nflowchart LR\n  A[Scopus: 5 queries&lt;br&gt;819 records] --&gt; B[Two-stage screening&lt;br&gt;182 core papers]\n  B --&gt; C[OpenRefine clean-up&lt;br&gt;replayed by prepare_input.py]\n  C --&gt; D[R pipeline&lt;br&gt;mapping/R]\n  D --&gt; E[Aggregate tables&lt;br&gt;results/mapping]\n  E --&gt; F[TikZ / pgfplots figures&lt;br&gt;make_figures.py]\n  F --&gt; G[Paper and this site]"
+  },
+  {
+    "objectID": "methods.html#thesaurus",
+    "href": "methods.html#thesaurus",
+    "title": "Methods",
+    "section": "Thesaurus",
+    "text": "Thesaurus\nCo-word analyses count each spelling as a different term, so author keywords were merged with a thesaurus on top of the OpenRefine cleaning (first term = label kept). Two generic terms are removed: learning, technology.\n\n\n\n\n\nLabel\nMerged variants\n\n\n\n\nbodybuilding\nbodybuilders\n\n\nphysique\nphysique athletes\n\n\ncontest preparation\ncompetition preparation, pre-contest\n\n\ndiet\ndieting\n\n\nanthropometry\nanthropometric, anthropometric measurements, anthropometric features\n\n\nbody composition\nbody composition assessment\n\n\nbody fat\nbody fat percentage\n\n\nfat-free mass\nlean body mass, lean mass\n\n\nsmartphone\nsmartphone application\n\n\nlearning to rank\npair-wise ranking, pairwise comparison, ranking loss\n\n\n3d reconstruction\nhuman body reconstruction\n\n\npeak week\npeaking\n\n\nmultimodal learning\nmultimodal\n\n\nsilhouette\nshape from silhouette\n\n\n\n\n\nWithout it, Biblioshiny’s thematic map splits the bodybuilding theme into a nutrition, dieting, bodybuilders cluster and a bodybuilding, resistance training cluster."
+  },
+  {
+    "objectID": "methods.html#analyses-kept-and-their-settings",
+    "href": "methods.html#analyses-kept-and-their-settings",
+    "title": "Methods",
+    "section": "Analyses kept and their settings",
+    "text": "Analyses kept and their settings\n\n\n\n\n\n\n\n\n\nAnalysis\nBiblioshiny menu\nSettings\nPurpose\n\n\n\n\nAnnual production, citations per year\nOverview\n—\ngrowth and maturity\n\n\nBradford’s law\nSources\n—\ncore sources\n\n\nLotka’s law\nAuthors\n—\nconcentration of authorship\n\n\nLocal citations\nDocuments, Authors\ncitations from the 182 papers only\nwhat the field builds on\n\n\nReference publication year spectroscopy\nDocuments\ncited years 1950–2025\nhistorical roots\n\n\nTrend topics\nWords\nauthor keywords, min. frequency 4\nwhen topics were active\n\n\nThematic map\nSYNTHESIS / Conceptual\nauthor keywords, 250 words, min. frequency 3, walktrap\nthemes by centrality and density\n\n\nThematic evolution\nSYNTHESIS / Conceptual\ncuts after 2020 and 2022, walktrap\nflows between themes\n\n\nFactorial analysis\nSYNTHESIS / Conceptual\nMCA, terms in ≥ 4 papers\nlatent dimensions\n\n\nCo-citation network\nSYNTHESIS / Intellectual\nreferences, 30 nodes, association, Louvain\nintellectual base\n\n\nHistoriograph\nSYNTHESIS / Intellectual\n25 most locally cited papers\ncitation lineages\n\n\nCollaboration network\nSYNTHESIS / Social\nauthors (40 nodes), countries\nresearch groups\n\n\nBibliographic coupling\nSYNTHESIS / Coupling\ndocuments, 60 nodes, Salton, Louvain\nresearch fronts\n\n\n\nWhy these settings. Author keywords rather than Keywords Plus: in Scopus the latter are dominated by MeSH check tags (human, male, female, adult occur in 56–75 papers). Walktrap (Biblioshiny’s default for the thematic map) and Louvain gave the same partition at the level of the three communities. Association strength normalises co-occurrence networks; Salton’s cosine corrects coupling for the length of the reference lists (median 61 references for reviews, 37 for articles, 23 for conference papers). Each analysis was run with the alternatives in its options panel; the setting kept is the one whose clusters can be explained by the papers behind them.\nLeft out: the three-field plot (repeats the rankings of the performance analysis), the co-occurrence network (same clusters as the thematic map, which also positions them), the countries’ world map (same links as the country table) and the coupling map by authors and sources (too few items per unit at 182 papers)."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "How many weeks out do you look?",
+    "section": "",
+    "text": "Physique athletes diet for months before a contest, and coaches judge their progress by eye from weekly photographs. The project behind this site wants to learn that judgement: a Siamese network compares two photographs of the same athlete and predicts which one is closer to contest shape. The idea sits between three fields that rarely meet: body composition from images, the physiology of contest preparation, and learning order or rank from images. This site maps that literature with bibliometrix and documents how every number can be reproduced."
+  },
+  {
+    "objectID": "index.html#graphical-abstract",
+    "href": "index.html#graphical-abstract",
+    "title": "How many weeks out do you look?",
+    "section": "Graphical abstract",
+    "text": "Graphical abstract\n\n\n\nGraphical abstract (PDF)\n\n\nHighlights\n\nScience mapping of 182 Scopus papers on photo-based body composition and physique\nBody composition is the central theme and now includes computer vision methods\nPhysique-sport, body-composition and vision lineages never cite each other\nAll 29 most co-cited references are sport science; vision papers are not co-cited\nRanking and Siamese methods remain a niche theme, developed in medical imaging"
+  },
+  {
+    "objectID": "index.html#main-findings",
+    "href": "index.html#main-findings",
+    "title": "How many weeks out do you look?",
+    "section": "Main findings",
+    "text": "Main findings\n\nThree communities share keywords but not references or people. Every map, built from keywords, references or co-authorship, finds the same three groups: physique-sport preparation, digital body-composition measurement and image-based learning (3D body shape, ordinal and ranking methods). The citation historiograph has four lineages and no citation between them.\nBody composition is the basic theme, and it now contains image-based measurement. In the thematic map, computer vision and digital anthropometry belong to the body-composition theme; over 2016–2025 the neural-network keywords flow into it.\nBodybuilding is the motor theme; ranking and Siamese methods are a niche. The project’s methods are developed in medical imaging and age estimation, cited but not read together with the rest.\nThe intellectual base is sport science. All 29 references of the co-citation network are physique-sport papers; the image-recognition networks (VGG, ResNet) are cited often but never together.\nOne paper links the two sides of the project: a 2020 study of body-composition methods in male and female bodybuilders, cited by the smartphone validation work.\n\n\n\n\nThematic map of author keywords (walktrap clusters). Green: physique sport; orange: body-composition measurement; blue: image-based methods."
+  },
+  {
+    "objectID": "index.html#on-this-site",
+    "href": "index.html#on-this-site",
+    "title": "How many weeks out do you look?",
+    "section": "On this site",
+    "text": "On this site\n\nData & PRISMA: the Scopus queries, reference values and the record flow.\nMethods: which Biblioshiny analyses were used, with which settings, and why.\nResults: performance, conceptual, intellectual and social structure and coupling.\nTakeaways for the project, and the reading list for the next phase.\nReproduce: environments and the commands that rebuild every table and figure.\nThe paper (IEEE conference format, 12 pages)."
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Data, queries and PRISMA flow",
+    "section": "",
+    "text": "All records come from Scopus (title and abstract search, TITLE-ABS), searched on 7 and 9 November 2026 through the university library proxy. Each block is one research question of the project. Filters on every block: publication years 2016–2025, English, document types article, review, conference paper and book chapter.\n\n\n\nFinal Scopus queries and the number of records each returned\n\n\nBlock\nQuestion\nScopus query\nRecords\nDate\n\n\n\n\nb1v4\nBody composition, shape and weight estimated from ordinary images\nTITLE-ABS((\"body fat\" OR \"body composition\" OR adiposity OR \"body shape\" OR physique OR \"body mass index\" OR anthropometry OR anthropometric) AND (photograph OR photo OR \"2D image\" OR \"single image\" OR \"RGB image\" OR smartphone OR \"computer vision\" OR \"image-based\" OR silhouette OR \"digital anthropometry\") AND (\"deep learning\" OR \"machine learning\" OR \"neural network\" OR convolutional OR \"artificial intelligence\" OR \"computer vision\" OR automated OR \"2D image\" OR \"two-dimensional\")) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch)) AND NOT TITLE-ABS(retina* OR fundus OR cattle OR cow OR pig OR fish OR livestock OR animal* OR \"computed tomography\" OR gait OR \"action recognition\")\n460\n2026-11-09\n\n\nb2\nBody composition change during physique-sport contest preparation\nTITLE-ABS((bodybuilder OR bodybuilding OR \"physique athlete\" OR \"physique competitor\" OR \"physique competition\" OR \"contest preparation\" OR \"competition preparation\") AND (\"body composition\" OR \"body fat\" OR \"fat loss\" OR \"weight loss\" OR \"energy restriction\" OR \"lean mass\" OR \"fat mass\")) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch))\n176\n2026-11-07\n\n\nb3v5\nOrder, rank or progression learned from images\nTITLE-ABS((\"ordinal regression\" OR \"learning to rank\" OR \"pairwise ranking\" OR \"siamese network\" OR \"siamese neural network\" OR \"temporal order\" OR \"image ordering\") AND (longitudinal OR progression OR \"age estimation\" OR \"temporal change\" OR \"disease severity\") AND (image OR images OR photograph OR imaging)) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch)) — with the first concept group extended by: \"order learning\" OR \"ranking loss\" OR \"ranking-based\" OR \"ranking network\" OR \"pair-wise ranking\" OR \"triplet ranking\" OR \"label ranking\" OR \"ranking-CNN\" OR \"learning to compare\"\n115\n2026-11-09\n\n\nb4\nArtificial intelligence applied to bodybuilding\nTITLE-ABS((bodybuilding OR bodybuilder OR \"physique athlete\" OR \"physique competitor\") AND (\"computer vision\" OR \"deep learning\" OR \"machine learning\" OR \"artificial intelligence\" OR \"pose estimation\")) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch))\n10\n2026-11-07\n\n\nb5\nValidation of body composition from photographs and smartphones\nTITLE-ABS((\"body fat\" OR \"body composition\" OR adiposity OR \"fat mass\" OR \"lean mass\" OR \"fat-free mass\") AND (smartphone OR \"digital anthropometry\" OR \"2D image\" OR \"two-dimensional image\" OR \"digital image\" OR photograph OR \"3D optical\" OR \"three-dimensional optical\" OR \"optical scan\" OR \"optical imaging\") AND (validity OR validation OR agreement OR reliability OR accuracy)) AND NOT (b1v3) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch))\n58\n2026-11-09\n\n\n\n\n\nThe query strings, the earlier versions and the tests that led to the refinements are in search/queries.json and bibliometric/vocabulary_tests.tsv. Recall against a gold standard of 48 known relevant papers indexed by Scopus: 44/48 = 0.92."
+  },
+  {
+    "objectID": "data.html#database-and-queries",
+    "href": "data.html#database-and-queries",
+    "title": "Data, queries and PRISMA flow",
+    "section": "",
+    "text": "All records come from Scopus (title and abstract search, TITLE-ABS), searched on 7 and 9 November 2026 through the university library proxy. Each block is one research question of the project. Filters on every block: publication years 2016–2025, English, document types article, review, conference paper and book chapter.\n\n\n\nFinal Scopus queries and the number of records each returned\n\n\nBlock\nQuestion\nScopus query\nRecords\nDate\n\n\n\n\nb1v4\nBody composition, shape and weight estimated from ordinary images\nTITLE-ABS((\"body fat\" OR \"body composition\" OR adiposity OR \"body shape\" OR physique OR \"body mass index\" OR anthropometry OR anthropometric) AND (photograph OR photo OR \"2D image\" OR \"single image\" OR \"RGB image\" OR smartphone OR \"computer vision\" OR \"image-based\" OR silhouette OR \"digital anthropometry\") AND (\"deep learning\" OR \"machine learning\" OR \"neural network\" OR convolutional OR \"artificial intelligence\" OR \"computer vision\" OR automated OR \"2D image\" OR \"two-dimensional\")) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch)) AND NOT TITLE-ABS(retina* OR fundus OR cattle OR cow OR pig OR fish OR livestock OR animal* OR \"computed tomography\" OR gait OR \"action recognition\")\n460\n2026-11-09\n\n\nb2\nBody composition change during physique-sport contest preparation\nTITLE-ABS((bodybuilder OR bodybuilding OR \"physique athlete\" OR \"physique competitor\" OR \"physique competition\" OR \"contest preparation\" OR \"competition preparation\") AND (\"body composition\" OR \"body fat\" OR \"fat loss\" OR \"weight loss\" OR \"energy restriction\" OR \"lean mass\" OR \"fat mass\")) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch))\n176\n2026-11-07\n\n\nb3v5\nOrder, rank or progression learned from images\nTITLE-ABS((\"ordinal regression\" OR \"learning to rank\" OR \"pairwise ranking\" OR \"siamese network\" OR \"siamese neural network\" OR \"temporal order\" OR \"image ordering\") AND (longitudinal OR progression OR \"age estimation\" OR \"temporal change\" OR \"disease severity\") AND (image OR images OR photograph OR imaging)) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch)) — with the first concept group extended by: \"order learning\" OR \"ranking loss\" OR \"ranking-based\" OR \"ranking network\" OR \"pair-wise ranking\" OR \"triplet ranking\" OR \"label ranking\" OR \"ranking-CNN\" OR \"learning to compare\"\n115\n2026-11-09\n\n\nb4\nArtificial intelligence applied to bodybuilding\nTITLE-ABS((bodybuilding OR bodybuilder OR \"physique athlete\" OR \"physique competitor\") AND (\"computer vision\" OR \"deep learning\" OR \"machine learning\" OR \"artificial intelligence\" OR \"pose estimation\")) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch))\n10\n2026-11-07\n\n\nb5\nValidation of body composition from photographs and smartphones\nTITLE-ABS((\"body fat\" OR \"body composition\" OR adiposity OR \"fat mass\" OR \"lean mass\" OR \"fat-free mass\") AND (smartphone OR \"digital anthropometry\" OR \"2D image\" OR \"two-dimensional image\" OR \"digital image\" OR photograph OR \"3D optical\" OR \"three-dimensional optical\" OR \"optical scan\" OR \"optical imaging\") AND (validity OR validation OR agreement OR reliability OR accuracy)) AND NOT (b1v3) AND PUBYEAR &gt; 2015 AND PUBYEAR &lt; 2026 AND LANGUAGE(english) AND (DOCTYPE(ar) OR DOCTYPE(re) OR DOCTYPE(cp) OR DOCTYPE(ch))\n58\n2026-11-09\n\n\n\n\n\nThe query strings, the earlier versions and the tests that led to the refinements are in search/queries.json and bibliometric/vocabulary_tests.tsv. Recall against a gold standard of 48 known relevant papers indexed by Scopus: 44/48 = 0.92."
+  },
+  {
+    "objectID": "data.html#licensing",
+    "href": "data.html#licensing",
+    "title": "Data, queries and PRISMA flow",
+    "section": "Licensing",
+    "text": "Licensing\nScopus exports (abstracts, keywords, references) are licensed by Elsevier and are not published here. The repository holds the identifiers of all 819 retrieved records with the screening decision of each, the list of the 182 included EIDs, and only aggregate results. With Scopus access the 182 records can be exported again with one EID(...) query (step 1)."
+  },
+  {
+    "objectID": "data.html#reference-values",
+    "href": "data.html#reference-values",
+    "title": "Data, queries and PRISMA flow",
+    "section": "Reference values",
+    "text": "Reference values\nA new export must reproduce these values (checked by mapping/R/00_check_input.R):\n\n\n\nReference values of the input file (reference run: export of 7 Nov 2026)\n\n\nValue\nExpected\nReference run\nNote\n\n\n\n\ndocuments\n182\n182\nfinal set after two-stage screening\n\n\nsources\n111\n111\ndistinct source titles after OpenRefine cleaning\n\n\nfirst_year\n2016\n2016\n\n\n\nlast_year\n2025\n2025\n\n\n\narticles\n106\n106\n\n\n\nconference_papers\n62\n62\n\n\n\nreviews\n11\n11\n\n\n\nbook_chapters\n3\n3\n\n\n\nrecords_with_references\n182\n182\nevery record carries its cited references\n\n\ntotal_citations\n5162\n5162\nScopus \"Cited by\" summed over the 182 records, export of 7 Nov 2026"
+  },
+  {
+    "objectID": "data.html#prisma-2020-flow",
+    "href": "data.html#prisma-2020-flow",
+    "title": "Data, queries and PRISMA flow",
+    "section": "PRISMA 2020 flow",
+    "text": "PRISMA 2020 flow\n\n\n\nPRISMA 2020 flow diagram of the record selection\n\n\n\n\n\nCounts behind the flow diagram (mapping/reference/prisma_counts.tsv)\n\n\nStage\nBox\nRecords\n\n\n\n\nidentification\nb1v4 Body composition and shape from images\n460\n\n\nidentification\nb2 Physique-sport contest preparation\n176\n\n\nidentification\nb3v5 Order, rank or progression from images\n115\n\n\nidentification\nb4 Artificial intelligence and bodybuilding\n10\n\n\nidentification\nb5 Validation of photo and smartphone body composition\n58\n\n\nidentification\nrecords identified\n819\n\n\nremoved\nduplicates between blocks\n0\n\n\nscreening\nrecords screened (stage 1: title and abstract)\n819\n\n\nexcluded_stage1\nE1 non-human subject\n13\n\n\nexcluded_stage1\nE2 other imaging modality\n21\n\n\nexcluded_stage1\nE3 pose, motion, gait or identification only\n68\n\n\nexcluded_stage1\nE4 apparel, try-on, rendering or avatars\n31\n\n\nexcluded_stage1\nE5 diet apps or interventions without image measurement\n36\n\n\nexcluded_stage1\nE6 other topic or body part\n217\n\n\nexcluded_stage1\nE7 drugs, toxicology, clinical case reports\n30\n\n\nexcluded_stage1\nE8 other sport or non-physique population\n13\n\n\nexcluded_stage1\nE9 clinical imaging without ranking method\n29\n\n\nexcluded_stage1\nE10 not a research contribution\n1\n\n\nexcluded_stage1\nE11 depth camera, 3D scanner or point cloud input\n39\n\n\neligibility\nrecords assessed for core relevance (stage 2, two reviewers in ASReview)\n321\n\n\nexcluded_stage2\nE12 not core-relevant to the project\n139\n\n\nincluded\nstudies included in the bibliometric analysis\n182\n\n\n\n\n\nStage 1 applied rules E1–E11 to titles and abstracts. Stage 2 kept the papers that are core-relevant to the project; it was done by two reviewers in ASReview (Cohen’s κ = 0.27, the disagreements are analysed in results/screening_validation.md)."
+  },
+  {
+    "objectID": "data.html#prisma-2020-checklist",
+    "href": "data.html#prisma-2020-checklist",
+    "title": "Data, queries and PRISMA flow",
+    "section": "PRISMA 2020 checklist",
+    "text": "PRISMA 2020 checklist\nItems of the PRISMA 2020 checklist that apply to a bibliometric review, and where each is reported. Items on risk of bias and certainty of evidence (11, 12, 14, 15, 18, 19, 21, 22) do not apply to a bibliometric mapping.\n\n\n\n\n\nItem\nSection\nTopic\nWhere reported\n\n\n\n\n1\nTitle\nIdentify the report as a review\nPaper title (science mapping of the literature)\n\n\n2\nAbstract\nStructured summary\nPaper abstract\n\n\n3\nIntroduction\nRationale\nPaper I.A–B; site Home\n\n\n4\nIntroduction\nObjectives (research questions)\nPaper I.C (RQ1–RQ4)\n\n\n5\nMethods\nEligibility criteria\nExclusion codes E1–E12: bibliometric/screening_decisions.py; site Data & PRISMA\n\n\n6\nMethods\nInformation sources and date of last search\nScopus, 7 and 9 Nov 2026: search/queries.json; site Data & PRISMA\n\n\n7\nMethods\nFull search strategy\nmapping/reference/scopus_queries.tsv; site Data & PRISMA\n\n\n8\nMethods\nSelection process (reviewers, tools)\nTwo stages; stage 2 by two reviewers in ASReview (kappa 0.27): results/screening_validation.md\n\n\n9\nMethods\nData collection process\nScopus CSV export with cited references; OpenRefine clean-up replayed by mapping/python/prepare_input.py\n\n\n10\nMethods\nData items\nBibliographic fields used: authors, affiliations, source, year, author keywords, cited references, citations\n\n\n13\nMethods\nSynthesis methods\nPaper II, Table III; mapping/R; site Methods\n\n\n16\nResults\nStudy selection (flow diagram)\nresults/mapping/prisma_flow.svg; site Data & PRISMA\n\n\n17\nResults\nStudy characteristics\nPaper III.A–C; site Results\n\n\n20\nResults\nResults of syntheses\nPaper III.D–I; site Results\n\n\n23\nDiscussion\nInterpretation, limitations, implications\nPaper IV–V; site Takeaways\n\n\n24\nOther\nRegistration and protocol\nNot registered (course assignment)\n\n\n25\nOther\nSupport\nNone\n\n\n26\nOther\nCompeting interests\nNone\n\n\n27\nOther\nAvailability of data, code and materials\nThis repository; Scopus records licensed, identifiers public"
+  }
+]
